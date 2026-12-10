@@ -179,6 +179,10 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .sel-what em{font-style:normal;color:var(--muted);font-weight:500}
 .sel-field{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 .sel-field input{width:84px}
+.caption-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-top:12px}
+.caption-row textarea{flex:1 1 320px;min-height:40px;max-height:200px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);padding:8px 10px;font:inherit;line-height:1.4}
+.caption-row textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.caption-opts{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 .hint-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 2px 0}
 .hint{margin:0;color:var(--muted);font-size:13px;flex:1;min-width:240px}
 
@@ -284,17 +288,36 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .cinc{display:none}
 .collage-on .cinc{display:flex;align-items:center;gap:4px;position:absolute;top:10px;right:10px;padding:2px 6px 2px 4px;border-radius:6px;background:var(--panel);border:1px solid var(--line);font-size:11px;color:var(--muted);cursor:pointer}
 .collage-on .cinc input{margin:0}
-.cbar{display:none;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:12px}
+.cbar{display:none;flex-direction:column;gap:10px;margin-bottom:12px}
 .bench.collage .cbar{display:flex}
-.bench.collage .toolbar,.bench.collage .selbar,.bench.collage .hint-row,.bench.collage .finder,.bench.collage #paper{display:none!important}
+.cb-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.cb-info{font-size:12.5px;color:var(--muted)}
+.stepper{display:inline-flex;align-items:center;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:2px}
+.stepper button{width:28px;height:28px;border:0;background:transparent;border-radius:6px;cursor:pointer;font-weight:600;font-size:15px;color:var(--fg)}
+.stepper button:hover:not(:disabled){background:var(--panel)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{min-width:22px;text-align:center;font-weight:600;color:var(--fg)}
+.bench.collage .toolbar,.bench.collage .caption-row,.bench.collage .selbar,.bench.collage .hint-row,.bench.collage .finder,.bench.collage #paper{display:none!important}
 .cbar h2{margin:0;font:600 11.5px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .cbar .cb-opt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
-.cbar .cb-actions{display:flex;gap:6px;margin-left:auto}
+.cbar .cb-actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 #collage-host{display:none}
-.bench.collage #collage-host{display:block}
-#collage-host svg{display:block;width:100%;height:auto;max-height:75vh;margin-inline:auto;border-radius:6px;box-shadow:0 1px 2px var(--shadow),0 12px 30px -16px var(--shadow)}
-#collage-host [data-ci]{cursor:pointer}
-#collage-host [data-ci]:hover .c-hl{stroke:#2D8CFF;stroke-opacity:.8}
+.bench.collage #collage-host{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cpage-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cpage-label{font-size:12px;color:var(--muted);font-weight:500}
+.cpage{position:relative;width:100%;background:#fff;border-radius:3px;box-shadow:0 1px 2px var(--shadow),0 12px 30px -16px var(--shadow)}
+.cpage svg{display:block;width:100%;height:100%}
+.cslot{position:absolute;border:1.5px dashed transparent;border-radius:5px;cursor:grab}
+.cslot.empty{border-color:#DCE1E6;cursor:default}
+.cslot:not(.empty):hover,.cslot:not(.empty):focus-visible,.cslot:not(.empty):focus-within{border-color:rgb(45 140 255 / .7);outline:none}
+.cslot.dragging{opacity:.35}
+.cslot.drop-before{box-shadow:-4px 0 0 #2D8CFF}
+.cslot.drop-after{box-shadow:4px 0 0 #2D8CFF}
+.cslot-tools{position:absolute;top:4px;right:4px;display:none;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 8px)}
+.cslot:hover .cslot-tools,.cslot:focus-within .cslot-tools{display:flex}
+.cslot-tools button{height:24px;min-width:24px;padding:0 6px;border:1px solid #C9D1D9;border-radius:5px;background:#fff;color:#1B2530;font:500 12px/1 var(--f-ui);cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0 / .15)}
+.cslot-tools button:hover:not(:disabled){border-color:#2D8CFF;color:#1F5FAF}
+.cslot-tools button:disabled{opacity:.4;cursor:default}
 .collage-empty{color:var(--muted);font-size:13px;text-align:center;padding:30px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media print{
@@ -305,7 +328,10 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
   .pfig{margin:0;width:100%;break-inside:avoid;page-break-inside:avoid}
   .pfig.vertical{width:31%}
   .pfig svg{display:block;width:100%;height:auto}
-  .pfig.collage svg{max-height:255mm}
+  #print-root.pages{display:block!important}
+  #print-root .ppage{overflow:hidden;break-after:page;page-break-after:always}
+  #print-root .ppage:last-child{break-after:auto;page-break-after:auto}
+  #print-root .ppage svg{display:block;width:100%;height:100%}
 }
 </style>
 
@@ -389,25 +415,49 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
     </div>
 
     <div class="cbar" id="cbar">
-      <h2>Collage</h2>
-      <div class="cb-opt">Columns
-        <div class="seg" id="cb-cols" role="group" aria-label="Columns"><button data-value="1">1</button><button data-value="2">2</button><button data-value="3">3</button><button data-value="4">4</button></div>
+      <div class="cb-row">
+        <h2>Collage</h2>
+        <span class="cb-info" id="cb-info"></span>
+        <div class="cb-actions">
+          <button class="btn sm primary" id="cb-pdf">Download PDF</button>
+          <button class="btn sm" id="cb-png">PNG</button>
+          <button class="btn sm" id="cb-print" hidden>Print</button>
+          <button class="btn sm" id="cb-done">Back to editing</button>
+        </div>
       </div>
-      <div class="cb-opt">Size
-        <div class="seg" id="cb-size" role="group" aria-label="Size"><button data-value="natural" title="Every diagram drawn at the same scale, so notes match in size">Same scale</button><button data-value="width" title="Every diagram stretched to the column width">Same width</button></div>
+      <div class="cb-row">
+        <div class="cb-opt">Paper
+          <div class="seg" id="cb-paper" role="group" aria-label="Paper"><button data-value="a4">A4</button><button data-value="letter">Letter</button></div>
+          <div class="seg" id="cb-orient" role="group" aria-label="Page orientation"><button data-value="portrait">Portrait</button><button data-value="landscape">Landscape</button></div>
+        </div>
+        <div class="cb-opt">Columns
+          <span class="stepper" data-step="cols" data-max="6" role="group" aria-label="Columns"><button data-d="-1" aria-label="Fewer columns">−</button><output id="cb-cols-v"></output><button data-d="1" aria-label="More columns">+</button></span>
+        </div>
+        <div class="cb-opt">Rows
+          <span class="stepper" data-step="rows" data-max="8" role="group" aria-label="Rows per page"><button data-d="-1" aria-label="Fewer rows">−</button><output id="cb-rows-v"></output><button data-d="1" aria-label="More rows">+</button></span>
+        </div>
       </div>
-      <div class="cb-opt">Spacing
-        <div class="seg" id="cb-gap" role="group" aria-label="Spacing"><button data-value="s">Tight</button><button data-value="m">Normal</button><button data-value="l">Roomy</button></div>
+      <div class="cb-row">
+        <div class="cb-opt">Size
+          <div class="seg" id="cb-size" role="group" aria-label="Size"><button data-value="fit" title="Each diagram as large as its slot allows">Fill each slot</button><button data-value="same" title="Every diagram drawn at the same scale, so notes match in size">Same scale</button></div>
+        </div>
+        <div class="cb-opt">Spacing
+          <div class="seg" id="cb-gap" role="group" aria-label="Spacing"><button data-value="s">Tight</button><button data-value="m">Normal</button><button data-value="l">Roomy</button></div>
+        </div>
+        <label class="cb-opt"><input type="checkbox" id="cb-title"> Sheet name and page numbers</label>
+        <button class="linkbtn" id="cb-incall" hidden></button>
       </div>
-      <label class="cb-opt"><input type="checkbox" id="cb-title"> Sheet name on top</label>
-      <div class="cb-actions">
-        <button class="btn sm primary" id="cb-png">PNG</button>
-        <button class="btn sm" id="cb-pdf">PDF</button>
-        <button class="btn sm" id="cb-print" hidden>Print</button>
-        <button class="btn sm" id="cb-done">Back to editing</button>
-      </div>
+      <p class="note-small">Drag a diagram to move it. Hover it for more: ← → to move, the width button to make it span several columns, Edit, and ✕ to leave it out.</p>
     </div>
     <div class="stage" id="stage"><div class="paper" id="paper"><div id="host"></div></div><div id="collage-host"></div></div>
+
+    <div class="caption-row" id="caption-row">
+      <label class="visually-hidden" for="d-caption">Note under this diagram</label>
+      <textarea id="d-caption" data-bind="caption" rows="2" maxlength="600" placeholder="Add a note or tip under this diagram… (it prints and exports with it)"></textarea>
+      <div class="caption-opts"><span>Show as</span>
+        <div class="seg" data-bind="captionStyle" role="group" aria-label="Note style"><button data-value="plain">Plain text</button><button data-value="tip">Tip box</button></div>
+      </div>
+    </div>
 
     <div class="selbar" id="selbar" hidden>
       <span class="sel-what" id="sel-what"></span>
@@ -542,6 +592,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
           <div class="ivgrid" id="iv-colors"></div>
           <div class="btn-row"><button class="linkbtn" id="iv-reset">Reset to default</button><button class="linkbtn" id="iv-all">Use on every diagram</button></div>
         </div>
+        <p class="note-small" id="iv-lock" hidden>Interval and degree labels always use interval colors. To use root and tone colors, set labels to Note names, Fingers or No labels.</p>
         <div class="field"><span>Sharps or flats</span>
           <div class="seg" data-bind="accidentals"><button data-value="auto">Auto</button><button data-value="sharps">Sharps ♯</button><button data-value="flats">Flats ♭</button></div>
         </div>
@@ -736,6 +787,12 @@ function validFormula(f){
   const out=[];for(const x of f){ if(Array.isArray(x)&&intIn(x[0],0,11)) out.push([x[0],String(x[1]||IV[x[0]]).slice(0,4),String(x[2]||DEG[x[0]]).slice(0,4)]); }
   return out.length?out:null;
 }
+/* twelve interval colors; a set with only one or two colors in it (left over from root-and-tone colors) is not kept */
+function validIvColors(a){
+  if(!Array.isArray(a)||a.length!==12||!a.every(isHex)) return null;
+  const L=a.map(c=>c.toLowerCase());
+  return new Set(L).size>2?L:null;
+}
 function normalizeDiagram(o){
   o=o&&typeof o==='object'?o:{};
   const tun=Array.isArray(o.tuning)&&o.tuning.length>=3&&o.tuning.length<=9&&o.tuning.every(t=>normNote(t))?o.tuning.map(normNote):['E','A','D','G','B','E'];
@@ -762,7 +819,9 @@ function normalizeDiagram(o){
     colorMode:pick(o.colorMode,['role','interval'],'role'),
     rootColor:isHex(o.rootColor)?o.rootColor.toLowerCase():'#2e5f8f',
     toneColor:isHex(o.toneColor)?o.toneColor.toLowerCase():'#8db0d3',
-    ivColors:Array.isArray(o.ivColors)&&o.ivColors.length===12&&o.ivColors.every(isHex)?o.ivColors.map(c=>c.toLowerCase()):IV_COLORS.map(c=>c.toLowerCase()),
+    ivColors:validIvColors(o.ivColors)||IV_COLORS.map(c=>c.toLowerCase()),
+    caption:typeof o.caption==='string'?o.caption.slice(0,600):'',
+    captionStyle:pick(o.captionStyle,['plain','tip'],'plain'),
     fretNumbers:pick(o.fretNumbers,['inlay','all','start','none'],'inlay'),
     stringNames:!!o.stringNames, inlays:o.inlays!==false,
     autoTitle:typeof o.autoTitle==='string'?o.autoTitle.slice(0,60):null,
@@ -803,14 +862,20 @@ function normalizeSheet(o){
   const seen=new Set();diagrams.forEach(d=>{if(seen.has(d.id)) d.id=uid();seen.add(d.id);});
   const c=o.collage&&typeof o.collage==='object'?o.collage:{};
   const pick=(v,list,def)=>list.includes(v)?v:def;
-  const collage={cols:intIn(c.cols,1,4)?c.cols:2,size:pick(c.size,['natural','width'],'natural'),gap:pick(c.gap,['s','m','l'],'m'),title:c.title!==false,
-    skip:Array.isArray(c.skip)?c.skip.filter(x=>typeof x==='string').slice(0,200):[]};
-  return {name:typeof o.name==='string'&&o.name.trim()?o.name.slice(0,60):'Untitled sheet',diagrams,active:intIn(o.active,0,diagrams.length-1)?o.active:0,collage};
+  const span={};
+  if(c.span&&typeof c.span==='object') for(const [k,v] of Object.entries(c.span)) if(diagrams.some(d=>d.id===k)&&intIn(v,1,6)) span[k]=v;
+  const collage={cols:intIn(c.cols,1,6)?c.cols:3,rows:intIn(c.rows,1,8)?c.rows:3,
+    size:pick({natural:'same',width:'fit'}[c.size]||c.size,['fit','same'],'fit'),gap:pick(c.gap,['s','m','l'],'m'),title:c.title!==false,
+    paper:pick(c.paper,['a4','letter'],'a4'),orient:pick(c.orient,['portrait','landscape'],'portrait'),
+    skip:Array.isArray(c.skip)?c.skip.filter(x=>typeof x==='string').slice(0,200):[],span};
+  return {name:typeof o.name==='string'&&o.name.trim()?o.name.slice(0,60):'Untitled sheet',diagrams,active:intIn(o.active,0,diagrams.length-1)?o.active:0,collage,
+    ivColors:validIvColors(o.ivColors)};
 }
-/* a blank diagram of the given kind that keeps the tuning, labels and colors of `base` */
+/* a blank diagram of the given kind: it keeps the instrument and key of `base`, but starts from the default colors
+   (or the sheet's interval colors, once "Use on every diagram" has set them) */
 function freshDiagram(type,base){
-  const o={tuning:base.tuning.slice(),labels:base.labels,accidentals:base.accidentals,root:base.root,
-    rootColor:base.rootColor,toneColor:base.toneColor,ivColors:base.ivColors,colorMode:base.colorMode,lefty:base.lefty,bg:base.bg};
+  const o={tuning:base.tuning.slice(),labels:base.labels==='finger'?'interval':base.labels,accidentals:base.accidentals,root:base.root,
+    ivColors:sheet.ivColors||undefined,lefty:base.lefty,bg:base.bg};
   if(type==='box') Object.assign(o,{orientation:'vertical',theme:'print',fretCount:4,inlays:false,fretNumbers:'start',stringNames:true});
   else Object.assign(o,{orientation:'horizontal',theme:base.orientation==='horizontal'?base.theme:'maple',fretCount:12,
     fretNumbers:'inlay',stringNames:true,inlays:true,flipStrings:base.flipStrings});
@@ -850,7 +915,10 @@ function labelOf(d,n,s,f){
     default: return '';
   }
 }
-const colorForIv=(d,iv)=>d.colorMode==='interval'?(d.ivColors||IV_COLORS)[iv]:(iv===0?d.rootColor:d.toneColor);
+/* interval and degree labels always get interval colors, whatever the diagram's color setting */
+const ivLocked=d=>d.labels==='interval'||d.labels==='degree';
+const ivMode=d=>ivLocked(d)||d.colorMode==='interval';
+const colorForIv=(d,iv)=>ivMode(d)?(d.ivColors||IV_COLORS)[iv]:(iv===0?d.rootColor:d.toneColor);
 function colorOf(d,n,s,f){
   if(n.color) return n.color;
   return colorForIv(d,ivOf(d,s,f));
@@ -1368,6 +1436,28 @@ function shapePath(shape,x,y,r){
 }
 const mctx=document.createElement('canvas').getContext('2d');
 function measure(t,size,w){mctx.font=`${w} ${size}px ${FONT}`;return mctx.measureText(t).width;}
+/* lines of text no wider than maxW; line breaks typed by the user are kept, an over-long word is split */
+function wrapText(str,size,w,maxW){
+  const out=[];
+  for(const para of String(str).split('\n')){
+    const words=para.trim().split(/\s+/).filter(Boolean);
+    if(!words.length){out.push('');continue;}
+    let line='';
+    for(let word of words){
+      const tryL=line?line+' '+word:word;
+      if(measure(tryL,size,w)<=maxW){line=tryL;continue;}
+      if(line) out.push(line);
+      while(measure(word,size,w)>maxW&&word.length>1){
+        let k=word.length-1;while(k>1&&measure(word.slice(0,k),size,w)>maxW) k--;
+        out.push(word.slice(0,k));word=word.slice(k);
+      }
+      line=word;
+    }
+    out.push(line);
+  }
+  while(out.length&&!out[out.length-1]) out.pop();
+  return out;
+}
 
 function buildScene(d,ui){
   const G=geometry(d),T=THEMES[d.theme],BG=BGS[d.bg];
@@ -1588,6 +1678,27 @@ function buildScene(d,ui){
       if(title) text(cx,y,title,ts,700,ink,'middle');
     }
   }
+
+  // a note or tip under the diagram, wrapped to its width (chord boxes get a little more room)
+  const cap=(d.caption||'').replace(/\s+$/,'');
+  if(cap.trim()){
+    const tip=d.captionStyle==='tip',cs=g*(H?0.56:0.44),lh=cs*1.45,ip=tip?g*0.34:0,bar=tip?g*0.1:0;
+    const bw=bb.x1-bb.x0,W=Math.max(bw,g*7.5),x0=W>bw?(bb.x0+bb.x1)/2-W/2:bb.x0;
+    const tx=x0+ip+bar*(tip?2.2:0),lines=wrapText(cap,cs,500,x0+W-ip-tx);
+    const top=bb.y1+g*(tip?0.5:0.45);
+    let y=top+ip+cs*0.92;
+    const hs=cs*0.78,head=tip?hs*1.7:0;
+    const bottom=y+head+(lines.length-1)*lh+cs*0.3+ip;
+    if(tip){
+      add({t:'path',d:rectPath(x0,top,x0+W,bottom,g*0.14),fill:BG.dark?'#3A3424':'#FFF4D6'});
+      add({t:'path',d:rectPath(x0,top,x0+bar,bottom,0),fill:'#E0A33A'});
+      ext(x0,top,x0+W,bottom);
+      text(tx,y-cs*0.92+hs*0.95,'TIP',hs,700,BG.dark?'#F0C36A':'#A86A12','start');
+      y+=head;
+    }
+    for(const ln of lines){if(ln) text(tx,y,ln,cs,500,ink,'start');y+=lh;}
+    ext(x0,top,x0+W,bottom);
+  }
   return {prims,bb,G,pad:g*0.6};
 }
 function sceneBox(sc){const P=sc.pad;return {x:sc.bb.x0-P,y:sc.bb.y0-P,w:sc.bb.x1-sc.bb.x0+2*P,h:sc.bb.y1-sc.bb.y0+2*P};}
@@ -1641,52 +1752,74 @@ function renderCanvas(d,scale,transparent){
   drawPrims(ctx,sc.prims);
   return c;
 }
-/* ---------- collage: the sheet's diagrams in a grid, drawn together ---------- */
+/* ---------- collage: the sheet's diagrams laid out on printed pages, in a grid of columns and rows ---------- */
+const PAPER={a4:[210,297],letter:[215.9,279.4]};
 function collageItems(){const sk=new Set(sheet.collage.skip);return sheet.diagrams.map((d,i)=>({d,i})).filter(x=>!sk.has(x.d.id));}
-function collageLayout(){
-  const C=sheet.collage,list=collageItems();if(!list.length) return null;
-  const items=list.map(({d,i})=>{const sc=buildScene(d,null);return {d,i,sc,b:sceneBox(sc),s:1};});
-  const maxW=Math.max(...items.map(t=>t.b.w)),ref=items.map(t=>t.b.h).sort((a,b)=>a-b)[Math.floor(items.length/2)];
-  if(C.size==='width') items.forEach(t=>{t.s=maxW/t.b.w;});
-  const cols=Math.min(C.cols,items.length),rows=Math.ceil(items.length/cols);
-  const gap=ref*({s:0.06,m:0.16,l:0.32}[C.gap]),pad=gap;
-  const cw=Array(cols).fill(0),rh=Array(rows).fill(0);
-  items.forEach((t,k)=>{const c=k%cols,r=Math.floor(k/cols);cw[c]=Math.max(cw[c],t.b.w*t.s);rh[r]=Math.max(rh[r],t.b.h*t.s);});
-  const gridW=cw.reduce((a,b)=>a+b,0)+gap*(cols-1);
-  const tsz=C.title&&sheet.name?Math.max(ref*0.16,gridW*0.022):0;
-  const top=pad+(tsz?tsz*1.9:0);
-  items.forEach((t,k)=>{
-    const c=k%cols,r=Math.floor(k/cols);
-    const x0=pad+cw.slice(0,c).reduce((a,b)=>a+b,0)+gap*c,y0=top+rh.slice(0,r).reduce((a,b)=>a+b,0)+gap*r;
-    t.x=x0+(cw[c]-t.b.w*t.s)/2;t.y=y0+(rh[r]-t.b.h*t.s)/2;
-  });
-  return {w:gridW+2*pad,h:top+rh.reduce((a,b)=>a+b,0)+gap*(rows-1)+pad,items,title:tsz?{x:pad,y:pad+tsz,size:tsz,txt:sheet.name}:null};
+/* how many columns a diagram takes: set by hand, else a whole row for a horizontal neck and one column for a chord box */
+function collageSpan(d){
+  const C=sheet.collage,v=C.span[d.id];
+  return clamp(v||(d.orientation!=='vertical'?C.cols:1),1,C.cols);
 }
-function collageSVG(L,o){
-  o=o||{};
-  const out=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${R(L.w)} ${R(L.h)}"${o.size?` width="${Math.round(L.w)}" height="${Math.round(L.h)}"`:''} role="img" aria-label="${esc(sheet.name)} collage" font-family='${FONT}'>`];
-  if(o.fonts) out.push(`<style><![CDATA[@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap');]]></style>`);
-  out.push(`<rect x="0" y="0" width="${R(L.w)}" height="${R(L.h)}" fill="#FFFFFF"/>`);
-  if(L.title) out.push(`<text x="${R(L.title.x)}" y="${R(L.title.y)}" font-size="${R(L.title.size)}" font-weight="700" fill="#1E2830">${esc(L.title.txt)}</text>`);
-  for(const t of L.items){
+/* everything in millimetres; each diagram fits inside its slot and sits at the top of it */
+function collageLayout(){
+  const C=sheet.collage,list=collageItems();
+  const [pa,pb]=PAPER[C.paper],PW=C.orient==='landscape'?pb:pa,PH=C.orient==='landscape'?pa:pb;
+  const m=12,head=C.title?9:0,gap={s:3,m:6,l:11}[C.gap],cols=C.cols,rows=C.rows;
+  const cw=(PW-2*m-(cols-1)*gap)/cols,ch=(PH-2*m-head-(rows-1)*gap)/rows;
+  const cell=(r,c,sp)=>({x:m+c*(cw+gap),y:m+head+r*(ch+gap),w:sp*cw+(sp-1)*gap,h:ch});
+  const pages=[];let page=null,col=0,row=0;
+  const newPage=()=>{page={items:[],used:new Set()};pages.push(page);col=0;row=0;};
+  for(const {d,i} of list){
+    if(!page) newPage();
+    const sp=collageSpan(d);
+    if(col+sp>cols){col=0;row++;}
+    if(row>=rows) newPage();
+    const sc=buildScene(d,null);
+    page.items.push({d,i,sc,b:sceneBox(sc),slot:cell(row,col,sp),span:sp});
+    for(let k=0;k<sp;k++) page.used.add(row*cols+col+k);
+    col+=sp;
+  }
+  const all=pages.flatMap(p=>p.items);
+  all.forEach(t=>{t.fit=Math.min(t.slot.w/t.b.w,t.slot.h/t.b.h);});
+  const same=C.size==='same'&&all.length?Math.min(...all.map(t=>t.fit)):0;
+  all.forEach(t=>{t.s=same||t.fit;t.x=t.slot.x+(t.slot.w-t.b.w*t.s)/2;t.y=t.slot.y;});
+  pages.forEach(p=>{p.empty=[];for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) if(!p.used.has(r*cols+c)) p.empty.push(cell(r,c,1));});
+  return {PW,PH,m,head,cols,rows,pages,count:all.length};
+}
+const pageHead=(L,pi)=>L.head?{name:sheet.name,num:L.pages.length>1?`${pi+1} / ${L.pages.length}`:'',y:L.m+5}:null;
+function collagePageSVG(L,pi,o){
+  o=o||{};const p=L.pages[pi],h=pageHead(L,pi);
+  const out=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${R(L.PW)} ${R(L.PH)}"${o.mm?` width="${R(L.PW)}mm" height="${R(L.PH)}mm"`:''} role="img" aria-label="${esc(sheet.name)}, page ${pi+1}" font-family='${FONT}'>`];
+  out.push(`<rect x="0" y="0" width="${R(L.PW)}" height="${R(L.PH)}" fill="#FFFFFF"/>`);
+  if(h){
+    out.push(`<text x="${R(L.m)}" y="${R(h.y)}" font-size="4.6" font-weight="700" fill="#1E2830">${esc(h.name)}</text>`);
+    if(h.num) out.push(`<text x="${R(L.PW-L.m)}" y="${R(h.y)}" font-size="3.4" font-weight="500" fill="#6B7682" text-anchor="end">${esc(h.num)}</text>`);
+  }
+  for(const t of p.items){
     const b=t.b;
-    out.push(`<g transform="translate(${R(t.x)} ${R(t.y)}) scale(${t.s.toFixed(5)}) translate(${R(-b.x)} ${R(-b.y)})"${o.ui?` data-ci="${t.i}"`:''}>`);
-    out.push(`<rect x="${R(b.x)}" y="${R(b.y)}" width="${R(b.w)}" height="${R(b.h)}" rx="${R(b.h*0.02)}" fill="${BGS[t.d.bg].c}"${o.ui?' class="c-hl" stroke="transparent" stroke-width="'+R(b.h*0.012)+'"':''}/>`);
+    out.push(`<g transform="translate(${R(t.x)} ${R(t.y)}) scale(${t.s.toFixed(5)}) translate(${R(-b.x)} ${R(-b.y)})">`);
+    if(t.d.bg!=='white') out.push(`<rect x="${R(b.x)}" y="${R(b.y)}" width="${R(b.w)}" height="${R(b.h)}" rx="${R(b.h*0.02)}" fill="${BGS[t.d.bg].c}"/>`);
     out.push(primsSVG(t.sc.prims,false));
     out.push('</g>');
   }
   out.push('</svg>');
   return out.join('');
 }
-function collageCanvas(L,scale){
-  const c=document.createElement('canvas');
-  c.width=Math.max(1,Math.round(L.w*scale));c.height=Math.max(1,Math.round(L.h*scale));
-  const ctx=c.getContext('2d');ctx.scale(c.width/L.w,c.height/L.h);
-  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,L.w,L.h);
-  if(L.title){ctx.font=`700 ${L.title.size}px ${FONT}`;ctx.fillStyle='#1E2830';ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillText(L.title.txt,L.title.x,L.title.y);}
-  for(const t of L.items){
+/* one page as a picture, `dpi` dots per inch */
+function collagePageCanvas(L,pi,dpi){
+  const k=dpi/25.4,c=document.createElement('canvas');
+  c.width=Math.round(L.PW*k);c.height=Math.round(L.PH*k);
+  const ctx=c.getContext('2d');ctx.scale(c.width/L.PW,c.height/L.PH);
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,L.PW,L.PH);
+  const h=pageHead(L,pi);
+  if(h){
+    ctx.textBaseline='alphabetic';
+    ctx.font=`700 4.6px ${FONT}`;ctx.fillStyle='#1E2830';ctx.textAlign='left';ctx.fillText(h.name,L.m,h.y);
+    if(h.num){ctx.font=`500 3.4px ${FONT}`;ctx.fillStyle='#6B7682';ctx.textAlign='right';ctx.fillText(h.num,L.PW-L.m,h.y);}
+  }
+  for(const t of L.pages[pi].items){
     ctx.save();ctx.translate(t.x,t.y);ctx.scale(t.s,t.s);ctx.translate(-t.b.x,-t.b.y);
-    ctx.fillStyle=BGS[t.d.bg].c;ctx.fillRect(t.b.x,t.b.y,t.b.w,t.b.h);
+    if(t.d.bg!=='white'){ctx.fillStyle=BGS[t.d.bg].c;ctx.fillRect(t.b.x,t.b.y,t.b.w,t.b.h);}
     drawPrims(ctx,t.sc.prims);ctx.restore();
   }
   return c;
@@ -1801,19 +1934,37 @@ function uiState(){
   }
   return u;
 }
+let collageL=null;
 function renderCollage(){
   const on=!!prefs.collage;
   $('.app').classList.toggle('collage-on',on);$('.bench').classList.toggle('collage',on);
   $('#d-collage').setAttribute('aria-pressed',String(on));
-  if(!on){$('#collage-host').innerHTML='';return;}
+  if(!on){$('#collage-host').innerHTML='';collageL=null;return;}
   const C=sheet.collage;
-  $$('#cb-cols button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.value===C.cols)));
-  $$('#cb-size button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===C.size)));
-  $$('#cb-gap button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===C.gap)));
+  [['#cb-size',C.size],['#cb-gap',C.gap],['#cb-paper',C.paper],['#cb-orient',C.orient]].forEach(([id,v])=>$$(id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===v))));
+  $$('.stepper[data-step]').forEach(st=>{
+    const k=st.dataset.step,v=C[k],mx=+st.dataset.max;
+    st.querySelector('output').textContent=v;
+    st.querySelector('[data-d="-1"]').disabled=v<=1;st.querySelector('[data-d="1"]').disabled=v>=mx;
+  });
   $('#cb-title').checked=C.title;
-  const L=collageLayout();
-  ['#cb-png','#cb-pdf','#cb-print'].forEach(id=>{$(id).disabled=!L;});
-  $('#collage-host').innerHTML=L?collageSVG(L,{ui:true}):'<p class="collage-empty">Tick “In collage” on the diagrams in the sheet list to add them here.</p>';
+  const L=collageL=collageLayout(),np=L.pages.length;
+  ['#cb-png','#cb-pdf','#cb-print'].forEach(id=>{$(id).disabled=!np;});
+  $('#cb-info').textContent=np?`${L.count} diagram${L.count===1?'':'s'} · ${np} page${np===1?'':'s'} · ${C.cols} × ${C.rows} grid`:'';
+  const left=sheet.diagrams.length-L.count,inc=$('#cb-incall');
+  inc.hidden=!left;inc.textContent=`Add the ${left} left out`;
+  if(!np){$('#collage-host').innerHTML='<p class="collage-empty">Tick “In collage” on the diagrams in the sheet list to add them here.</p>';return;}
+  const pct=(r)=>`left:${R(r.x/L.PW*100)}%;top:${R(r.y/L.PH*100)}%;width:${R(r.w/L.PW*100)}%;height:${R(r.h/L.PH*100)}%`;
+  const flat=L.pages.flatMap(p=>p.items);
+  $('#collage-host').innerHTML=L.pages.map((p,pi)=>`<div class="cpage-wrap">${np>1?`<div class="cpage-label">Page ${pi+1} of ${np}</div>`:''}<div class="cpage" style="aspect-ratio:${R(L.PW)}/${R(L.PH)};max-width:${C.orient==='landscape'?980:700}px">${collagePageSVG(L,pi,{})}`+
+    p.empty.map(e=>`<div class="cslot empty" style="${pct(e)}" aria-hidden="true"></div>`).join('')+
+    p.items.map(t=>{
+      const k=flat.indexOf(t),nm=esc(t.d.title||'Untitled');
+      return `<div class="cslot" draggable="true" tabindex="0" data-id="${esc(t.d.id)}" style="${pct(t.slot)}" aria-label="${nm}, slot ${k+1}" title="${nm}: drag to move, double-click to edit">`+
+        `<div class="cslot-tools"><button data-cact="prev" title="Move earlier" aria-label="Move ${nm} earlier"${k===0?' disabled':''}>←</button><button data-cact="next" title="Move later" aria-label="Move ${nm} later"${k===flat.length-1?' disabled':''}>→</button>`+
+        (L.cols>1?`<button data-cact="span" title="Columns this diagram spans. Click to change." aria-label="Width: ${t.span} of ${L.cols} columns">↔ ${t.span}/${L.cols}</button>`:'')+
+        `<button data-cact="edit" title="Edit this diagram">Edit</button><button data-cact="drop" title="Leave out of the collage" aria-label="Leave ${nm} out of the collage">✕</button></div></div>`;
+    }).join('')+`</div></div>`).join('');
 }
 function renderStage(){
   if(prefs.collage) return;
@@ -1849,6 +2000,7 @@ function renderThumbs(){
 function getProp(d,key){
   if(key==='tuningPreset'){const t=d.tuning.join(' ');const i=TUNINGS.findIndex(x=>x[1]===t);return i<0?'custom':String(i);}
   if(key==='tuningText') return d.tuning.join(' ');
+  if(key==='colorMode') return ivMode(d)?'interval':'role';
   return d[key];
 }
 function syncControls(){
@@ -1863,8 +2015,11 @@ function syncControls(){
     else if(document.activeElement!==el) el.value=v;
   });
   $('#flip-wrap').hidden=d.orientation==='vertical';
-  $('#role-colors').hidden=d.colorMode==='interval';
-  $('#iv-wrap').hidden=d.colorMode!=='interval';
+  $('#role-colors').hidden=ivMode(d);
+  $('#iv-wrap').hidden=!ivMode(d);
+  {const lock=ivLocked(d),rb=$('[data-bind="colorMode"] button[data-value="role"]');
+   rb.disabled=lock;rb.title=lock?'Interval and degree labels always use interval colors':'';
+   $('#iv-lock').hidden=!lock;}
   const inF=new Set((d.formula||[]).map(x=>x[0]));
   $$('#iv-colors .ivc').forEach((el,i)=>{
     const inp=el.querySelector('input');if(document.activeElement!==inp) inp.value=d.ivColors[i];
@@ -1896,7 +2051,7 @@ function syncBrush(){
   const d=active(),L=selList().filter(h=>findItem(d,h));
   swatchesEl.style.setProperty('--auto-root',d.rootColor);
   swatchesEl.style.setProperty('--auto-tone',d.toneColor);
-  const autoB=$('.sw.auto',swatchesEl),ivm=d.colorMode==='interval',c=d.ivColors;
+  const autoB=$('.sw.auto',swatchesEl),ivm=ivMode(d),c=d.ivColors;
   autoB.style.background=ivm?`conic-gradient(${c[0]} 0 25%,${c[4]} 0 50%,${c[7]} 0 75%,${c[10]} 0 100%)`:'';
   autoB.title=ivm?'Automatic: colored by interval':'Automatic: root and tone colors';
   autoB.setAttribute('aria-label',autoB.title);
@@ -1974,11 +2129,12 @@ function syncExportInfo(){
 }
 const miniCache=new Map();
 function miniSVG(d,frets){
-  const key=[d.tuning.join(','),frets.join(','),d.rootColor,d.toneColor,d.colorMode,d.ivColors.join('')].join('|');
+  const cm=ivMode(d)?'interval':'role';
+  const key=[d.tuning.join(','),frets.join(','),d.rootColor,d.toneColor,cm,d.ivColors.join('')].join('|');
   let svg=miniCache.get(key);
   if(!svg){
     const m=normalizeDiagram({tuning:d.tuning,orientation:'vertical',theme:'print',fretCount:4,inlays:false,fretNumbers:'start',
-      labels:'none',rootColor:d.rootColor,toneColor:d.toneColor,ivColors:d.ivColors,colorMode:d.colorMode,noteSize:1.12});
+      labels:'none',rootColor:d.rootColor,toneColor:d.toneColor,ivColors:d.ivColors,colorMode:cm,noteSize:1.12});
     placeShape(m,frets);m.title='';m.subtitle='';
     svg=sceneToSVG(buildScene(m,null),{});miniCache.set(key,svg);
   }
@@ -2045,7 +2201,7 @@ function renderFinder(){
   const vs=currentVoicings();
   $('#fi-vtitle').textContent=`${pretty(d.root)}${def.sym||' major'} shapes across the neck`;
   $('#fi-addall').hidden=vs.length<2;
-  const sig=JSON.stringify([group,vs.map(v=>v.frets.join(',')),cur,d.rootColor,d.toneColor,d.colorMode,d.ivColors,d.tuning]);
+  const sig=JSON.stringify([group,vs.map(v=>v.frets.join(',')),cur,d.rootColor,d.toneColor,ivMode(d),d.ivColors,d.tuning]);
   if(sig===finderSig) return;
   finderSig=sig;
   const box=$('#fi-vcards'),keep=box.scrollLeft;
@@ -2059,7 +2215,8 @@ function renderFinder(){
 }
 function renderAll(){
   const d=active();
-  if(d.id!==lastActiveId){lastActiveId=d.id;setSel([]);}
+  // a color picked on one diagram is not carried to the next: the brush goes back to automatic colors
+  if(d.id!==lastActiveId){lastActiveId=d.id;setSel([]);if(prefs.brush.color){prefs.brush.color=null;savePrefs();}}
   pruneSel();
   renderCollage();renderStage();renderThumbs();syncControls();syncBrush();renderSelBar();renderFinder();syncExportInfo();
   $('#undo').disabled=!undoStack.length;$('#redo').disabled=!redoStack.length;
@@ -2102,6 +2259,8 @@ function setProp(key,val,ck){
     switch(key){
       case 'title':d.title=String(val).slice(0,60);break;
       case 'subtitle':d.subtitle=String(val).slice(0,90);break;
+      case 'caption':d.caption=String(val).slice(0,600);break;
+      case 'captionStyle':if(['plain','tip'].includes(val)) d.captionStyle=val;break;
       case 'fretStart':{const n=parseInt(val,10);if(Number.isFinite(n)) d.fretStart=clamp(n,0,24);break;}
       case 'fretCount':{const n=parseInt(val,10);if(Number.isFinite(n)) d.fretCount=clamp(n,1,24);break;}
       case 'neck':d.neck=clamp(+val,0.6,1.6);break;
@@ -2181,18 +2340,18 @@ function setFinger(v){
   }
 }
 function setTool(t){prefs.tool=t;savePrefs();hover=null;hoverKey='';syncControls();renderSelBar();renderStage();}
+/* with something selected, the color goes on the selection only; with nothing selected, it becomes the color for new notes */
 function applyColor(c,ck){
-  prefs.brush.color=c;savePrefs();
   const L=selList();
   if(L.length) commit(()=>{const d=active();materialize(d,L).forEach(h=>{const it=findItem(d,h);if(it) it.color=c;});},ck);
-  else syncBrush();
+  else{prefs.brush.color=c;savePrefs();syncBrush();}
 }
 /* one interval's color; a diagram colored by root and tones switches to interval colors that keep its look */
 function setIvColor(iv,c,ck){
   if(!isHex(c)) return;
   commit(()=>{
     const d=active();
-    if(d.colorMode!=='interval'){d.ivColors=d.ivColors.map((x,i)=>i===0?d.rootColor:d.toneColor);d.colorMode='interval';}
+    if(!ivMode(d)){d.ivColors=d.ivColors.map((x,i)=>i===0?d.rootColor:d.toneColor);d.colorMode='interval';}
     d.ivColors[iv]=c.toLowerCase();
   },ck);
 }
@@ -2646,38 +2805,96 @@ function setCollage(on){prefs.collage=!!on;savePrefs();placing=false;setSel([]);
 $('#d-collage').addEventListener('click',()=>setCollage(!prefs.collage));
 $('#ex-collage').addEventListener('click',()=>setCollage(true));
 $('#cb-done').addEventListener('click',()=>setCollage(false));
-$('#cb-cols').addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b) commit(()=>{sheet.collage.cols=+b.dataset.value;});});
-$('#cb-size').addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b) commit(()=>{sheet.collage.size=b.dataset.value;});});
-$('#cb-gap').addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b) commit(()=>{sheet.collage.gap=b.dataset.value;});});
+$$('.stepper[data-step]').forEach(st=>st.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-d]');if(!b||b.disabled) return;
+  const k=st.dataset.step;
+  commit(()=>{sheet.collage[k]=clamp(sheet.collage[k]+(+b.dataset.d),1,+st.dataset.max);});
+}));
+[['#cb-size','size'],['#cb-gap','gap'],['#cb-paper','paper'],['#cb-orient','orient']].forEach(([id,k])=>
+  $(id).addEventListener('click',e=>{const b=e.target.closest('button[data-value]');if(b&&sheet.collage[k]!==b.dataset.value) commit(()=>{sheet.collage[k]=b.dataset.value;});}));
 $('#cb-title').addEventListener('change',e=>commit(()=>{sheet.collage.title=e.target.checked;}));
-$('#collage-host').addEventListener('click',e=>{
-  const g=e.target.closest('[data-ci]');if(!g) return;
-  sheet.active=+g.dataset.ci;prefs.collage=false;savePrefs();afterChange();
+$('#cb-incall').addEventListener('click',()=>commit(()=>{sheet.collage.skip=[];}));
+/* moves diagram `id` next to diagram `target` in the sheet (the collage follows the sheet's order) */
+function moveDiagram(id,target,after){
+  const D=sheet.diagrams,act=active().id,i=D.findIndex(x=>x.id===id);
+  if(i<0||id===target) return;
+  const [it]=D.splice(i,1),j=D.findIndex(x=>x.id===target);
+  if(j<0){D.splice(i,0,it);return;}
+  D.splice(after?j+1:j,0,it);
+  sheet.active=D.findIndex(x=>x.id===act);
+}
+function editFromCollage(id){
+  const i=sheet.diagrams.findIndex(x=>x.id===id);if(i<0) return;
+  sheet.active=i;prefs.collage=false;savePrefs();afterChange();
   toast('Editing this diagram. Click Collage in the sheet list to go back.');
+}
+$('#collage-host').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cact]');if(!b) return;
+  const slot=b.closest('.cslot'),id=slot.dataset.id,ids=collageItems().map(x=>x.d.id),k=ids.indexOf(id);
+  const act=b.dataset.cact;
+  if(act==='edit') return editFromCollage(id);
+  if(act==='prev'&&k>0) commit(()=>moveDiagram(id,ids[k-1],false));
+  if(act==='next'&&k<ids.length-1) commit(()=>moveDiagram(id,ids[k+1],true));
+  if(act==='span'){const d=sheet.diagrams.find(x=>x.id===id);commit(()=>{sheet.collage.span[id]=collageSpan(d)%sheet.collage.cols+1;});}
+  if(act==='drop') commit(()=>{sheet.collage.skip=sheet.collage.skip.concat(id);});
+  const again=$(`#collage-host .cslot[data-id="${CSS.escape(id)}"] [data-cact="${act}"]`);if(again&&!again.disabled) again.focus();
 });
+$('#collage-host').addEventListener('dblclick',e=>{const s=e.target.closest('.cslot:not(.empty)');if(s&&!e.target.closest('button')) editFromCollage(s.dataset.id);});
+$('#collage-host').addEventListener('keydown',e=>{
+  const s=e.target.classList&&e.target.classList.contains('cslot')?e.target:null;if(!s) return;
+  if(e.key==='Enter'){e.preventDefault();editFromCollage(s.dataset.id);}
+});
+/* drag a diagram onto another to put it before or after that one */
+let cdrag=null;
+const clearDrop=()=>$$('#collage-host .drop-before,#collage-host .drop-after').forEach(x=>x.classList.remove('drop-before','drop-after'));
+$('#collage-host').addEventListener('dragstart',e=>{
+  const s=e.target.closest&&e.target.closest('.cslot:not(.empty)');if(!s) return;
+  cdrag=s.dataset.id;s.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',cdrag);}catch(err){}
+});
+function dropSide(e,s){const r=s.getBoundingClientRect();return e.clientX>r.left+r.width/2;}
+$('#collage-host').addEventListener('dragover',e=>{
+  if(!cdrag) return;const s=e.target.closest('.cslot:not(.empty)');
+  clearDrop();if(!s||s.dataset.id===cdrag) return;
+  e.preventDefault();e.dataTransfer.dropEffect='move';
+  s.classList.add(dropSide(e,s)?'drop-after':'drop-before');
+});
+$('#collage-host').addEventListener('drop',e=>{
+  const s=e.target.closest('.cslot:not(.empty)');clearDrop();
+  if(!cdrag||!s||s.dataset.id===cdrag) return;
+  e.preventDefault();const id=cdrag,after=dropSide(e,s);cdrag=null;
+  commit(()=>moveDiagram(id,s.dataset.id,after));
+});
+$('#collage-host').addEventListener('dragend',()=>{cdrag=null;clearDrop();$$('#collage-host .dragging').forEach(x=>x.classList.remove('dragging'));});
 $('#cb-png').addEventListener('click',async()=>{
-  await fontsReady();const L=collageLayout();if(!L) return;
-  const scale=clamp(3000/L.w,1,4);
-  const blob=await canvasBlob(collageCanvas(L,scale));
-  if(blob) saveFile(slug(sheet.name)+'-collage.png',blob);
+  await fontsReady();const L=collageLayout(),np=L.pages.length;if(!np) return;
+  for(let i=0;i<np;i++){
+    const blob=await canvasBlob(collagePageCanvas(L,i,200));
+    if(blob) await saveFile(slug(sheet.name)+(np>1?`-page-${i+1}`:'-collage')+'.png',blob);
+  }
 });
 $('#cb-pdf').addEventListener('click',async()=>{
   const btn=$('#cb-pdf');btn.disabled=true;btn.textContent='Building…';
   try{
     const JsPDF=await loadJsPDF();await fontsReady();
-    const L=collageLayout();if(!L) return;
-    const pdf=new JsPDF({orientation:L.w>L.h?'landscape':'portrait',unit:'mm',format:prefs.paper==='letter'?'letter':'a4'});
-    const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),m=10;
-    const fit=Math.min((pw-2*m)/L.w,(ph-2*m)/L.h),w=L.w*fit,h=L.h*fit;
-    const scale=clamp((w/25.4*300)/L.w,1,6);
-    pdf.addImage(collageCanvas(L,scale).toDataURL('image/png'),'PNG',(pw-w)/2,m,w,h,undefined,'FAST');
+    const L=collageLayout();if(!L.pages.length) return;
+    const C=sheet.collage,pdf=new JsPDF({orientation:C.orient,unit:'mm',format:C.paper==='letter'?'letter':'a4'});
+    for(let i=0;i<L.pages.length;i++){
+      if(i) pdf.addPage();
+      pdf.addImage(collagePageCanvas(L,i,300).toDataURL('image/png'),'PNG',0,0,L.PW,L.PH,undefined,'FAST');
+    }
     await saveFile(slug(sheet.name)+'-collage.pdf',pdf.output('blob'));
   }catch(e){toast("Couldn't build the PDF. Check your connection and try again.");}
-  finally{btn.disabled=false;btn.textContent='PDF';}
+  finally{btn.disabled=false;btn.textContent='Download PDF';}
 });
 $('#cb-print').addEventListener('click',()=>{
-  const L=collageLayout();if(!L) return;
-  $('#print-root').innerHTML=`<figure class="pfig collage">${collageSVG(L,{})}</figure>`;
+  const L=collageLayout();if(!L.pages.length) return;
+  const root=$('#print-root');root.className='pages';
+  root.innerHTML=L.pages.map((p,i)=>`<div class="ppage" style="width:${R(L.PW)}mm;height:${R(L.PH-0.5)}mm">${collagePageSVG(L,i,{})}</div>`).join('');
+  let st=$('#cpage-style');if(!st){st=document.createElement('style');st.id='cpage-style';document.head.appendChild(st);}
+  st.textContent=`@media print{@page{size:${R(L.PW)}mm ${R(L.PH)}mm;margin:0}}`;
+  const done=()=>{st.textContent='';root.className='';window.removeEventListener('afterprint',done);};
+  window.addEventListener('afterprint',done);
   window.print();
 });
 /* frets shown: from and to, as on the neck (0 is the open strings) */
@@ -2762,7 +2979,7 @@ $('#iv-colors').addEventListener('input',e=>{const iv=+e.target.dataset.ivc;if(N
 $('#iv-reset').addEventListener('click',()=>commit(()=>{active().ivColors=IV_COLORS.map(c=>c.toLowerCase());}));
 $('#iv-all').addEventListener('click',()=>{
   const c=active().ivColors.slice();
-  commit(()=>{sheet.diagrams.forEach(x=>{x.ivColors=c.slice();});});
+  commit(()=>{sheet.diagrams.forEach(x=>{x.ivColors=c.slice();});sheet.ivColors=c.slice();});
   toast('Every diagram in this sheet now uses these interval colors.',{label:'Undo',fn:undo});
 });
 $('#fi-chips').addEventListener('click',e=>{
@@ -2924,6 +3141,7 @@ if(!IN_VIEWER){
   $('#print-note').textContent='Print sends every diagram in the sheet to your printer. The PDF is 300 dpi.';
 }
 $('#ex-print').addEventListener('click',()=>{
+  $('#print-root').className='';
   $('#print-root').innerHTML=sheet.diagrams.map(d=>`<figure class="pfig ${d.orientation}">${sceneToSVG(buildScene(d,null),{bg:BGS[d.bg].c})}</figure>`).join('');
   window.print();
 });
