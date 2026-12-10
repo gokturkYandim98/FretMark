@@ -307,17 +307,43 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .cpage-label{font-size:12px;color:var(--muted);font-weight:500}
 .cpage{position:relative;width:100%;background:#fff;border-radius:3px;box-shadow:0 1px 2px var(--shadow),0 12px 30px -16px var(--shadow)}
 .cpage svg{display:block;width:100%;height:100%}
-.cslot{position:absolute;border:1.5px dashed transparent;border-radius:5px;cursor:grab}
-.cslot.empty{border-color:#DCE1E6;cursor:default}
+.cslot{position:absolute;border:1.5px dashed transparent;border-radius:5px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.cslot.empty{border-color:#D5DBE1;cursor:default;display:flex;align-items:center;justify-content:center;color:#B4BDC6;font:500 11px/1 var(--f-ui)}
 .cslot:not(.empty):hover,.cslot:not(.empty):focus-visible,.cslot:not(.empty):focus-within{border-color:rgb(45 140 255 / .7);outline:none}
-.cslot.dragging{opacity:.35}
-.cslot.drop-before{box-shadow:-4px 0 0 #2D8CFF}
-.cslot.drop-after{box-shadow:4px 0 0 #2D8CFF}
-.cslot-tools{position:absolute;top:4px;right:4px;display:none;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 8px)}
+.cslot.lifted{opacity:.3;border-color:#2D8CFF;border-style:solid}
+.cslot.drop-before{box-shadow:-5px 0 0 #2D8CFF}
+.cslot.drop-after{box-shadow:5px 0 0 #2D8CFF}
+.cslot.empty.drop-into{border:2px solid #2D8CFF;background:rgb(45 140 255 / .08);color:#2D8CFF}
+.collage-dragging,.collage-dragging *{cursor:grabbing!important}
+.cslot-tools{position:absolute;top:4px;right:12px;display:none;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
 .cslot:hover .cslot-tools,.cslot:focus-within .cslot-tools{display:flex}
+.collage-dragging .cslot-tools{display:none!important}
 .cslot-tools button{height:24px;min-width:24px;padding:0 6px;border:1px solid #C9D1D9;border-radius:5px;background:#fff;color:#1B2530;font:500 12px/1 var(--f-ui);cursor:pointer;box-shadow:0 1px 3px rgb(0 0 0 / .15)}
 .cslot-tools button:hover:not(:disabled){border-color:#2D8CFF;color:#1F5FAF}
 .cslot-tools button:disabled{opacity:.4;cursor:default}
+.cslot-size{position:absolute;top:0;bottom:0;right:-7px;width:14px;cursor:ew-resize;display:none;align-items:center;justify-content:center;touch-action:none}
+.cslot-size::before{content:'';width:5px;height:34px;max-height:60%;border-radius:3px;background:#2D8CFF;box-shadow:0 0 0 2px #fff}
+.cslot:hover .cslot-size,.cslot:focus-within .cslot-size,.cslot.resizing .cslot-size{display:flex}
+.cslot-size:focus-visible{outline:2px solid #2D8CFF;outline-offset:1px;border-radius:4px}
+.cslot.resizing{border:2px solid #2D8CFF;background:rgb(45 140 255 / .06)}
+.cslot-badge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:#2D8CFF;color:#fff;font:600 11.5px/1 var(--f-ui);padding:5px 8px;border-radius:5px;white-space:nowrap;display:none}
+.cslot.resizing .cslot-badge{display:block}
+.cghost{position:fixed;z-index:60;pointer-events:none;background:#fff;border-radius:6px;padding:4px;box-shadow:0 12px 30px -8px rgb(0 0 0 / .45),0 0 0 2px #2D8CFF;transform:translate(-50%,-50%) rotate(-2deg);opacity:.95}
+.cghost svg{display:block;width:100%;height:auto}
+/* columns x rows picker */
+.gridpick{position:relative}
+.gridbtn .gicon{display:inline-grid;gap:1.5px;width:18px;height:18px}
+.gridbtn .gicon i{background:currentColor;opacity:.75;border-radius:1px}
+.gridpop{position:absolute;left:0;top:calc(100% + 6px);z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 32px -12px var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:10px;width:max-content}
+.gp-title{font-weight:600;font-size:13px}
+.gp-grid{display:grid;grid-template-columns:repeat(6,22px);gap:4px;width:max-content}
+.gp-grid button{width:22px;height:22px;padding:0;border:1.5px solid var(--line);border-radius:4px;background:var(--sunk);cursor:pointer}
+.gp-grid button.cur{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.gp-grid button.hl{background:var(--accent);border-color:var(--accent)}
+.gp-label{font-size:13px;color:var(--fg);min-height:18px}
+.gp-label b{font-weight:600}
+.gp-steps{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.gp-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
 .collage-empty{color:var(--muted);font-size:13px;text-align:center;padding:30px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 @media print{
@@ -430,11 +456,18 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
           <div class="seg" id="cb-paper" role="group" aria-label="Paper"><button data-value="a4">A4</button><button data-value="letter">Letter</button></div>
           <div class="seg" id="cb-orient" role="group" aria-label="Page orientation"><button data-value="portrait">Portrait</button><button data-value="landscape">Landscape</button></div>
         </div>
-        <div class="cb-opt">Columns
-          <span class="stepper" data-step="cols" data-max="6" role="group" aria-label="Columns"><button data-d="-1" aria-label="Fewer columns">−</button><output id="cb-cols-v"></output><button data-d="1" aria-label="More columns">+</button></span>
-        </div>
-        <div class="cb-opt">Rows
-          <span class="stepper" data-step="rows" data-max="8" role="group" aria-label="Rows per page"><button data-d="-1" aria-label="Fewer rows">−</button><output id="cb-rows-v"></output><button data-d="1" aria-label="More rows">+</button></span>
+        <div class="cb-opt gridpick">Grid on each page
+          <button class="btn sm gridbtn" id="cb-grid" aria-haspopup="dialog" aria-expanded="false" aria-controls="cb-gridpop"><span class="gicon" id="cb-gicon" aria-hidden="true"></span><span id="cb-glabel"></span> ▾</button>
+          <div class="gridpop" id="cb-gridpop" role="dialog" aria-label="Columns and rows on each page" hidden>
+            <div class="gp-title">Columns × rows on each page</div>
+            <div class="gp-grid" id="cb-gpgrid"></div>
+            <div class="gp-label" id="cb-gplabel"></div>
+            <div class="gp-quick">Common: <button class="btn sm" data-grid="2x3">2 × 3</button><button class="btn sm" data-grid="3x3">3 × 3</button><button class="btn sm" data-grid="3x4">3 × 4</button><button class="btn sm" data-grid="4x5">4 × 5</button><button class="btn sm" data-grid="1x3">1 × 3</button></div>
+            <div class="gp-steps">
+              <span>Columns <span class="stepper" data-step="cols" data-max="6" role="group" aria-label="Columns"><button data-d="-1" aria-label="Fewer columns">−</button><output></output><button data-d="1" aria-label="More columns">+</button></span></span>
+              <span>Rows <span class="stepper" data-step="rows" data-max="8" role="group" aria-label="Rows per page"><button data-d="-1" aria-label="Fewer rows">−</button><output></output><button data-d="1" aria-label="More rows">+</button></span></span>
+            </div>
+          </div>
         </div>
       </div>
       <div class="cb-row">
@@ -447,7 +480,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
         <label class="cb-opt"><input type="checkbox" id="cb-title"> Sheet name and page numbers</label>
         <button class="linkbtn" id="cb-incall" hidden></button>
       </div>
-      <p class="note-small">Drag a diagram to move it. Hover it for more: ← → to move, the width button to make it span several columns, Edit, and ✕ to leave it out.</p>
+      <p class="note-small"><b>Press and drag</b> a diagram to move it next to another one or into an empty slot (on a touch screen, hold it for a moment first). Drag the <b>blue handle</b> on its right edge to make it span more columns. Double-click to edit it, ✕ leaves it out.</p>
     </div>
     <div class="stage" id="stage"><div class="paper" id="paper"><div id="host"></div></div><div id="collage-host"></div></div>
 
@@ -1755,11 +1788,8 @@ function renderCanvas(d,scale,transparent){
 /* ---------- collage: the sheet's diagrams laid out on printed pages, in a grid of columns and rows ---------- */
 const PAPER={a4:[210,297],letter:[215.9,279.4]};
 function collageItems(){const sk=new Set(sheet.collage.skip);return sheet.diagrams.map((d,i)=>({d,i})).filter(x=>!sk.has(x.d.id));}
-/* how many columns a diagram takes: set by hand, else a whole row for a horizontal neck and one column for a chord box */
-function collageSpan(d){
-  const C=sheet.collage,v=C.span[d.id];
-  return clamp(v||(d.orientation!=='vertical'?C.cols:1),1,C.cols);
-}
+/* how many columns a diagram takes: one, unless it was made wider with the handle on its right edge */
+function collageSpan(d){return clamp(sheet.collage.span[d.id]||1,1,sheet.collage.cols);}
 /* everything in millimetres; each diagram fits inside its slot and sits at the top of it */
 function collageLayout(){
   const C=sheet.collage,list=collageItems();
@@ -1775,7 +1805,7 @@ function collageLayout(){
     if(col+sp>cols){col=0;row++;}
     if(row>=rows) newPage();
     const sc=buildScene(d,null);
-    page.items.push({d,i,sc,b:sceneBox(sc),slot:cell(row,col,sp),span:sp});
+    page.items.push({d,i,sc,b:sceneBox(sc),slot:cell(row,col,sp),span:sp,row,col});
     for(let k=0;k<sp;k++) page.used.add(row*cols+col+k);
     col+=sp;
   }
@@ -1783,8 +1813,12 @@ function collageLayout(){
   all.forEach(t=>{t.fit=Math.min(t.slot.w/t.b.w,t.slot.h/t.b.h);});
   const same=C.size==='same'&&all.length?Math.min(...all.map(t=>t.fit)):0;
   all.forEach(t=>{t.s=same||t.fit;t.x=t.slot.x+(t.slot.w-t.b.w*t.s)/2;t.y=t.slot.y;});
-  pages.forEach(p=>{p.empty=[];for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) if(!p.used.has(r*cols+c)) p.empty.push(cell(r,c,1));});
-  return {PW,PH,m,head,cols,rows,pages,count:all.length};
+  /* an empty cell: dropping a diagram there puts it after the diagram before that cell (or first on the page) */
+  pages.forEach(p=>{p.empty=[];for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) if(!p.used.has(r*cols+c)){
+    const before=p.items.filter(t=>t.row<r||(t.row===r&&t.col<c));
+    p.empty.push(Object.assign(cell(r,c,1),{prev:before.length?before[before.length-1].d.id:null,next:p.items.length&&!before.length?p.items[0].d.id:null}));
+  }});
+  return {PW,PH,m,head,cols,rows,cw,gap,pages,count:all.length};
 }
 const pageHead=(L,pi)=>L.head?{name:sheet.name,num:L.pages.length>1?`${pi+1} / ${L.pages.length}`:'',y:L.m+5}:null;
 function collagePageSVG(L,pi,o){
@@ -1948,6 +1982,7 @@ function renderCollage(){
     st.querySelector('[data-d="-1"]').disabled=v<=1;st.querySelector('[data-d="1"]').disabled=v>=mx;
   });
   $('#cb-title').checked=C.title;
+  syncGridPicker();
   const L=collageL=collageLayout(),np=L.pages.length;
   ['#cb-png','#cb-pdf','#cb-print'].forEach(id=>{$(id).disabled=!np;});
   $('#cb-info').textContent=np?`${L.count} diagram${L.count===1?'':'s'} · ${np} page${np===1?'':'s'} · ${C.cols} × ${C.rows} grid`:'';
@@ -1957,13 +1992,14 @@ function renderCollage(){
   const pct=(r)=>`left:${R(r.x/L.PW*100)}%;top:${R(r.y/L.PH*100)}%;width:${R(r.w/L.PW*100)}%;height:${R(r.h/L.PH*100)}%`;
   const flat=L.pages.flatMap(p=>p.items);
   $('#collage-host').innerHTML=L.pages.map((p,pi)=>`<div class="cpage-wrap">${np>1?`<div class="cpage-label">Page ${pi+1} of ${np}</div>`:''}<div class="cpage" style="aspect-ratio:${R(L.PW)}/${R(L.PH)};max-width:${C.orient==='landscape'?980:700}px">${collagePageSVG(L,pi,{})}`+
-    p.empty.map(e=>`<div class="cslot empty" style="${pct(e)}" aria-hidden="true"></div>`).join('')+
+    p.empty.map(e=>`<div class="cslot empty" style="${pct(e)}" data-prev="${esc(e.prev||'')}" data-next="${esc(e.next||'')}" aria-hidden="true">Empty</div>`).join('')+
     p.items.map(t=>{
       const k=flat.indexOf(t),nm=esc(t.d.title||'Untitled');
-      return `<div class="cslot" draggable="true" tabindex="0" data-id="${esc(t.d.id)}" style="${pct(t.slot)}" aria-label="${nm}, slot ${k+1}" title="${nm}: drag to move, double-click to edit">`+
+      return `<div class="cslot" tabindex="0" data-id="${esc(t.d.id)}" style="${pct(t.slot)}" aria-label="${nm}, slot ${k+1}, ${t.span} column${t.span>1?'s':''} wide" title="${nm}: drag to move, double-click to edit">`+
         `<div class="cslot-tools"><button data-cact="prev" title="Move earlier" aria-label="Move ${nm} earlier"${k===0?' disabled':''}>←</button><button data-cact="next" title="Move later" aria-label="Move ${nm} later"${k===flat.length-1?' disabled':''}>→</button>`+
-        (L.cols>1?`<button data-cact="span" title="Columns this diagram spans. Click to change." aria-label="Width: ${t.span} of ${L.cols} columns">↔ ${t.span}/${L.cols}</button>`:'')+
-        `<button data-cact="edit" title="Edit this diagram">Edit</button><button data-cact="drop" title="Leave out of the collage" aria-label="Leave ${nm} out of the collage">✕</button></div></div>`;
+        `<button data-cact="edit" title="Edit this diagram">Edit</button><button data-cact="drop" title="Leave out of the collage" aria-label="Leave ${nm} out of the collage">✕</button></div>`+
+        (L.cols>1?`<div class="cslot-size" tabindex="0" role="slider" aria-label="Width of ${nm} in columns" aria-valuemin="1" aria-valuemax="${L.cols}" aria-valuenow="${t.span}" title="Drag to make it wider or narrower (${t.span} of ${L.cols} columns)"></div>`:'')+
+        `<span class="cslot-badge"></span></div>`;
     }).join('')+`</div></div>`).join('');
 }
 function renderStage(){
@@ -2828,44 +2864,172 @@ function editFromCollage(id){
   sheet.active=i;prefs.collage=false;savePrefs();afterChange();
   toast('Editing this diagram. Click Collage in the sheet list to go back.');
 }
-$('#collage-host').addEventListener('click',e=>{
+/* columns x rows picker */
+const gridPop=$('#cb-gridpop'),gpGrid=$('#cb-gpgrid');
+gpGrid.innerHTML=Array.from({length:8*6},(_,k)=>{const r=Math.floor(k/6)+1,c=k%6+1;return `<button data-c="${c}" data-r="${r}" aria-label="${c} column${c>1?'s':''} by ${r} row${r>1?'s':''}"></button>`;}).join('');
+const gridWords=(c,r)=>`<b>${c}</b> column${c>1?'s':''} × <b>${r}</b> row${r>1?'s':''} = ${c*r} per page`;
+function paintGrid(c,r){
+  const C=sheet.collage;
+  $$('button',gpGrid).forEach(b=>{const bc=+b.dataset.c,br=+b.dataset.r;b.classList.toggle('hl',bc<=c&&br<=r);b.classList.toggle('cur',bc<=C.cols&&br<=C.rows);});
+  $('#cb-gplabel').innerHTML=gridWords(c,r);
+}
+function syncGridPicker(){
+  const C=sheet.collage;
+  $('#cb-glabel').textContent=`${C.cols} column${C.cols>1?'s':''} × ${C.rows} row${C.rows>1?'s':''}`;
+  const gi=$('#cb-gicon');gi.style.gridTemplateColumns=`repeat(${C.cols},1fr)`;gi.style.gridTemplateRows=`repeat(${C.rows},1fr)`;
+  gi.innerHTML='<i></i>'.repeat(C.cols*C.rows);
+  if(!gridPop.hidden) paintGrid(C.cols,C.rows);
+}
+function setGridPop(open){
+  gridPop.hidden=!open;$('#cb-grid').setAttribute('aria-expanded',String(open));
+  if(open){paintGrid(sheet.collage.cols,sheet.collage.rows);const b=gpGrid.querySelector(`[data-c="${sheet.collage.cols}"][data-r="${sheet.collage.rows}"]`);if(b) b.focus();}
+}
+function setGrid(c,r){commit(()=>{sheet.collage.cols=clamp(c,1,6);sheet.collage.rows=clamp(r,1,8);});}
+$('#cb-grid').addEventListener('click',e=>{e.stopPropagation();setGridPop(gridPop.hidden);});
+gridPop.addEventListener('click',e=>e.stopPropagation());
+gpGrid.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b) paintGrid(+b.dataset.c,+b.dataset.r);});
+gpGrid.addEventListener('focusin',e=>{const b=e.target.closest('button');if(b) paintGrid(+b.dataset.c,+b.dataset.r);});
+gpGrid.addEventListener('pointerleave',()=>paintGrid(sheet.collage.cols,sheet.collage.rows));
+gpGrid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;setGrid(+b.dataset.c,+b.dataset.r);setGridPop(false);$('#cb-grid').focus();});
+gpGrid.addEventListener('keydown',e=>{
+  const b=e.target.closest('button');if(!b) return;
+  const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[e.key];if(!d) return;
+  e.preventDefault();const n=gpGrid.querySelector(`[data-c="${clamp(+b.dataset.c+d[0],1,6)}"][data-r="${clamp(+b.dataset.r+d[1],1,8)}"]`);if(n) n.focus();
+});
+gridPop.addEventListener('click',e=>{const q=e.target.closest('[data-grid]');if(!q) return;const [c,r]=q.dataset.grid.split('x').map(Number);setGrid(c,r);setGridPop(false);});
+gridPop.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();setGridPop(false);$('#cb-grid').focus();}});
+document.addEventListener('click',e=>{if(!gridPop.hidden&&!e.target.closest('.gridpick')) setGridPop(false);});
+/* moves diagram `id` next to diagram `target` in the sheet (the collage follows the sheet's order) */
+function moveDiagram(id,target,after){
+  const D=sheet.diagrams,act=active().id,i=D.findIndex(x=>x.id===id);
+  if(i<0||id===target) return;
+  const [it]=D.splice(i,1),j=D.findIndex(x=>x.id===target);
+  if(j<0){D.splice(i,0,it);return;}
+  D.splice(after?j+1:j,0,it);
+  sheet.active=D.findIndex(x=>x.id===act);
+}
+function editFromCollage(id){
+  const i=sheet.diagrams.findIndex(x=>x.id===id);if(i<0) return;
+  sheet.active=i;prefs.collage=false;savePrefs();afterChange();
+  toast('Editing this diagram. Click Collage in the sheet list to go back.');
+}
+const chost=$('#collage-host');
+chost.addEventListener('click',e=>{
   const b=e.target.closest('button[data-cact]');if(!b) return;
   const slot=b.closest('.cslot'),id=slot.dataset.id,ids=collageItems().map(x=>x.d.id),k=ids.indexOf(id);
   const act=b.dataset.cact;
   if(act==='edit') return editFromCollage(id);
   if(act==='prev'&&k>0) commit(()=>moveDiagram(id,ids[k-1],false));
   if(act==='next'&&k<ids.length-1) commit(()=>moveDiagram(id,ids[k+1],true));
-  if(act==='span'){const d=sheet.diagrams.find(x=>x.id===id);commit(()=>{sheet.collage.span[id]=collageSpan(d)%sheet.collage.cols+1;});}
   if(act==='drop') commit(()=>{sheet.collage.skip=sheet.collage.skip.concat(id);});
   const again=$(`#collage-host .cslot[data-id="${CSS.escape(id)}"] [data-cact="${act}"]`);if(again&&!again.disabled) again.focus();
 });
-$('#collage-host').addEventListener('dblclick',e=>{const s=e.target.closest('.cslot:not(.empty)');if(s&&!e.target.closest('button')) editFromCollage(s.dataset.id);});
-$('#collage-host').addEventListener('keydown',e=>{
+chost.addEventListener('dblclick',e=>{const s=e.target.closest('.cslot:not(.empty)');if(s&&!e.target.closest('button,.cslot-size')) editFromCollage(s.dataset.id);});
+function setSpan(id,n){
+  const n2=clamp(n,1,sheet.collage.cols);
+  const d=sheet.diagrams.find(x=>x.id===id);if(!d||collageSpan(d)===n2) return;
+  commit(()=>{if(n2===1) delete sheet.collage.span[id];else sheet.collage.span[id]=n2;});
+  const h=$(`#collage-host .cslot[data-id="${CSS.escape(id)}"] .cslot-size`);if(h) h.focus();
+}
+chost.addEventListener('keydown',e=>{
+  const h=e.target.closest&&e.target.closest('.cslot-size');
+  if(h){
+    const id=h.closest('.cslot').dataset.id,d=sheet.diagrams.find(x=>x.id===id),dd={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
+    if(dd&&d){e.preventDefault();setSpan(id,collageSpan(d)+dd);}
+    return;
+  }
   const s=e.target.classList&&e.target.classList.contains('cslot')?e.target:null;if(!s) return;
   if(e.key==='Enter'){e.preventDefault();editFromCollage(s.dataset.id);}
 });
-/* drag a diagram onto another to put it before or after that one */
-let cdrag=null;
-const clearDrop=()=>$$('#collage-host .drop-before,#collage-host .drop-after').forEach(x=>x.classList.remove('drop-before','drop-after'));
-$('#collage-host').addEventListener('dragstart',e=>{
-  const s=e.target.closest&&e.target.closest('.cslot:not(.empty)');if(!s) return;
-  cdrag=s.dataset.id;s.classList.add('dragging');
-  e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',cdrag);}catch(err){}
+/* press and drag a diagram (on touch: hold it first) to move it; drag its right-edge handle to change its width */
+let cdr=null;
+function slotRect(id){const L=collageL;if(!L) return null;for(const p of L.pages) for(const t of p.items) if(t.d.id===id) return t;return null;}
+function clearDropMarks(){$$('#collage-host .drop-before,#collage-host .drop-after,#collage-host .drop-into').forEach(x=>x.classList.remove('drop-before','drop-after','drop-into'));}
+function liftSlot(){
+  const c=cdr;c.active=true;
+  const d=sheet.diagrams.find(x=>x.id===c.id);if(!d){cdr=null;return;}
+  const g=document.createElement('div');g.className='cghost';
+  g.style.width=Math.min(200,Math.max(110,c.el.getBoundingClientRect().width*0.8))+'px';
+  g.innerHTML=sceneToSVG(buildScene(d,null),{});g.firstChild.style.background=BGS[d.bg].c;
+  document.body.appendChild(g);c.ghost=g;c.el.classList.add('lifted');document.body.classList.add('collage-dragging');
+  if(navigator.vibrate&&c.touch) try{navigator.vibrate(15);}catch(e){}
+  moveGhost(c.x,c.y);
+}
+function moveGhost(x,y){
+  const c=cdr;c.x=x;c.y=y;c.ghost.style.left=x+'px';c.ghost.style.top=y+'px';
+  clearDropMarks();c.target=null;
+  const s=document.elementFromPoint(x,y);const slot=s&&s.closest&&s.closest('#collage-host .cslot');
+  if(!slot) return;
+  if(slot.classList.contains('empty')){
+    const prev=slot.dataset.prev,next=slot.dataset.next;
+    if(prev===c.id||(!prev&&!next)) return;
+    slot.classList.add('drop-into');c.target={id:prev||next,after:!!prev};return;
+  }
+  if(slot.dataset.id===c.id) return;
+  const r=slot.getBoundingClientRect(),after=x>r.left+r.width/2;
+  slot.classList.add(after?'drop-after':'drop-before');c.target={id:slot.dataset.id,after};
+}
+function autoScroll(){
+  const c=cdr;if(!c||!c.active) return;
+  const e=48,y=c.y;let dy=0;
+  if(y<e) dy=-Math.ceil((e-y)/3);else if(y>innerHeight-e) dy=Math.ceil((y-(innerHeight-e))/3);
+  if(dy){window.scrollBy(0,dy);moveGhost(c.x,c.y);}
+  c.raf=requestAnimationFrame(autoScroll);
+}
+function endDrag(apply){
+  const c=cdr;if(!c) return;cdr=null;clearTimeout(c.timer);cancelAnimationFrame(c.raf);
+  if(c.mode==='resize'){
+    c.el.classList.remove('resizing');
+    if(apply&&c.span!==c.start) setSpan(c.id,c.span);else renderCollage();
+    return;
+  }
+  if(!c.active) return;
+  c.ghost.remove();c.el.classList.remove('lifted');document.body.classList.remove('collage-dragging');clearDropMarks();
+  if(apply&&c.target) commit(()=>moveDiagram(c.id,c.target.id,c.target.after));
+}
+chost.addEventListener('pointerdown',e=>{
+  if(e.button!==0||cdr) return;
+  const h=e.target.closest('.cslot-size');
+  if(h){
+    e.preventDefault();e.stopPropagation();
+    const el=h.closest('.cslot'),t=slotRect(el.dataset.id),page=el.closest('.cpage');if(!t||!page) return;
+    const k=page.getBoundingClientRect().width/collageL.PW;
+    cdr={mode:'resize',id:el.dataset.id,el,start:t.span,span:t.span,left:page.getBoundingClientRect().left+t.slot.x*k,unit:(collageL.cw+collageL.gap)*k,gapPx:collageL.gap*k,pid:e.pointerId};
+    try{h.setPointerCapture(e.pointerId);}catch(err){}
+    el.classList.add('resizing');el.querySelector('.cslot-badge').textContent=`${t.span} column${t.span>1?'s':''} wide`;
+    return;
+  }
+  const s=e.target.closest('.cslot:not(.empty)');if(!s||e.target.closest('button')) return;
+  const touch=e.pointerType!=='mouse';
+  if(!touch) e.preventDefault();
+  cdr={mode:'move',id:s.dataset.id,el:s,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,touch,active:false,pid:e.pointerId};
+  if(touch) cdr.timer=setTimeout(()=>{if(cdr&&!cdr.active){liftSlot();autoScroll();}},320);
 });
-function dropSide(e,s){const r=s.getBoundingClientRect();return e.clientX>r.left+r.width/2;}
-$('#collage-host').addEventListener('dragover',e=>{
-  if(!cdrag) return;const s=e.target.closest('.cslot:not(.empty)');
-  clearDrop();if(!s||s.dataset.id===cdrag) return;
-  e.preventDefault();e.dataTransfer.dropEffect='move';
-  s.classList.add(dropSide(e,s)?'drop-after':'drop-before');
+window.addEventListener('pointermove',e=>{
+  const c=cdr;if(!c||e.pointerId!==c.pid) return;
+  if(c.mode==='resize'){
+    const n=clamp(Math.round((e.clientX-c.left+c.gapPx)/c.unit),1,collageL.cols);
+    if(n!==c.span){
+      c.span=n;const t=slotRect(c.id),L=collageL;
+      c.el.style.width=((n*L.cw+(n-1)*L.gap)/L.PW*100)+'%';
+      c.el.querySelector('.cslot-badge').textContent=`${n} column${n>1?'s':''} wide`;
+    }
+    return;
+  }
+  if(!c.active){
+    const moved=Math.hypot(e.clientX-c.x0,e.clientY-c.y0);
+    if(c.touch){if(moved>10){clearTimeout(c.timer);cdr=null;}return;}
+    if(moved<5) return;
+    liftSlot();autoScroll();
+  }
+  e.preventDefault();moveGhost(e.clientX,e.clientY);
 });
-$('#collage-host').addEventListener('drop',e=>{
-  const s=e.target.closest('.cslot:not(.empty)');clearDrop();
-  if(!cdrag||!s||s.dataset.id===cdrag) return;
-  e.preventDefault();const id=cdrag,after=dropSide(e,s);cdrag=null;
-  commit(()=>moveDiagram(id,s.dataset.id,after));
-});
-$('#collage-host').addEventListener('dragend',()=>{cdrag=null;clearDrop();$$('#collage-host .dragging').forEach(x=>x.classList.remove('dragging'));});
+window.addEventListener('pointerup',e=>{if(cdr&&e.pointerId===cdr.pid) endDrag(true);});
+window.addEventListener('pointercancel',e=>{if(cdr&&e.pointerId===cdr.pid) endDrag(false);});
+/* while a held diagram is dragged on a touch screen, the page does not scroll under the finger */
+chost.addEventListener('touchmove',e=>{if(cdr&&(cdr.active||cdr.mode==='resize')) e.preventDefault();},{passive:false});
+chost.addEventListener('contextmenu',e=>{if(cdr) e.preventDefault();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cdr){e.stopPropagation();endDrag(false);}},true);
 $('#cb-png').addEventListener('click',async()=>{
   await fontsReady();const L=collageLayout(),np=L.pages.length;if(!np) return;
   for(let i=0;i<np;i++){
