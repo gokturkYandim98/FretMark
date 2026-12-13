@@ -1,10 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#2E5F8F"><meta name="apple-mobile-web-app-title" content="Fretmark"></head><body>
-<title>Fretmark</title>
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#2E5F8F"><meta name="apple-mobile-web-app-title" content="Fretmark">
+<title>Fretmark · Guitar fretboard &amp; chord diagrams</title>
+<meta name="description" content="Draw guitar fretboard and chord diagrams, scales and arpeggios, then print chord sheets or export PNG and PDF.">
+<link rel="canonical" href="https://gokturkyandim98.github.io/FretMark/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fretmark">
+<meta property="og:title" content="Fretmark · Guitar fretboard &amp; chord diagrams">
+<meta property="og:description" content="Draw guitar fretboard and chord diagrams, scales and arpeggios, then print chord sheets or export PNG and PDF.">
+<meta property="og:url" content="https://gokturkyandim98.github.io/FretMark/">
+<meta property="og:image" content="https://gokturkyandim98.github.io/FretMark/icons/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fretmark logo above a fretboard showing the A minor pentatonic scale in colored interval dots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fretmark · Guitar fretboard &amp; chord diagrams">
+<meta name="twitter:description" content="Draw guitar fretboard and chord diagrams, scales and arpeggios, then print chord sheets or export PNG and PDF.">
+<meta name="twitter:image" content="https://gokturkyandim98.github.io/FretMark/icons/og-image.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Draw guitar fretboard diagrams with notes, chords and scales, then export them as PNG, SVG or PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap">
+</head><body>
 <style>
 /* Layout: a workbench. The sheet of diagrams on the left, the fretboard on a lit stage in the middle,
    a tabbed inspector on the right. Two columns on tablets, one on phones. */
@@ -108,7 +126,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .sheet.closed .sheet-head h2.sheet-rail{display:block;flex:none}
 
 /* workbench */
-.workbench{--colL:190px;--colR:318px;display:grid;grid-template-columns:var(--colL) minmax(0,1fr) var(--colR);gap:16px;align-items:start}
+.workbench{--colL:236px;--colR:318px;display:grid;grid-template-columns:var(--colL) minmax(0,1fr) var(--colR);gap:16px;align-items:start}
 .workbench.sheet-closed{--colL:44px}
 .workbench.insp-closed{--colR:44px}
 .sheet,.inspector{background:var(--panel);border:1px solid var(--line);border-radius:12px}
@@ -116,7 +134,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .sheet-head{display:flex;align-items:flex-start;gap:6px}
 .sheet-head h2{flex:1;margin:0;font:600 11.5px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .sheet-head span{font-size:12px;color:var(--muted)}
-.thumbs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 230px);overflow:auto}
+.thumbs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:max(220px,calc(66vh - 190px));overflow:auto}
 .thumb{display:flex;flex-direction:column;gap:6px;width:100%;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--sunk);cursor:pointer;text-align:left}
 .thumb:hover{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
 .thumb[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--panel)}
@@ -125,6 +143,38 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .thumb-cap{font-size:12.5px;font-weight:500;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-actions{display:flex;flex-wrap:wrap;gap:6px}
 .sheet-body{display:flex;flex-direction:column;gap:10px}
+.sheet-body > .sheet-title{border-top:1px solid var(--line);padding-top:10px}
+.lib-head{flex:1;display:flex;align-items:center;gap:6px;min-height:28px}
+.lib-head .sheet-kicker{padding-left:4px}
+.lib-newp{margin-left:auto;border:1px solid var(--line);background:var(--panel);color:var(--accent);font:600 12px/1 var(--f-ui);height:26px;padding:0 9px;border-radius:7px;cursor:pointer}
+.lib-newp:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lib{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:34vh;overflow:auto;overscroll-behavior:contain}
+.lib ul{list-style:none;margin:0;padding:0 0 4px 18px;display:flex;flex-direction:column;gap:1px}
+.lib-row{display:flex;align-items:center;gap:2px;border-radius:7px;min-width:0}
+.lib-row:hover{background:var(--sunk)}
+.lib-tw{flex:none;width:20px;height:26px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px}
+.lib-tw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .12s}
+.lib-tw[aria-expanded="true"] svg{transform:rotate(90deg)}
+.lib-name{flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--fg);font:500 13px/1.2 var(--f-ui);padding:5px 4px;cursor:pointer;text-align:left;border-radius:6px}
+.lib-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib-name svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.lib-prow .lib-name{font-weight:600}
+.lib-srow.on{background:var(--accent-soft)}
+.lib-srow.on .lib-name{color:var(--fg);font-weight:600}
+.lib-srow.on .lib-name svg{color:var(--accent)}
+.lib-n{flex:none;font-size:11px;color:var(--muted);min-width:14px;text-align:right}
+.lib-more{flex:none;width:24px;height:24px;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:5px;font-size:15px;line-height:1;opacity:0}
+.lib-row:hover .lib-more,.lib-row:focus-within .lib-more,.lib-more[aria-expanded="true"]{opacity:1}
+.lib-more:hover{background:var(--panel);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.lib-add{border:0;background:transparent;color:var(--accent);font:500 12.5px var(--f-ui);padding:4px 6px;cursor:pointer;text-align:left;border-radius:6px}
+.lib-add:hover{text-decoration:underline}
+.lib-empty{font-size:12px;color:var(--muted);padding:2px 6px}
+.lib-rename{flex:1;min-width:0;height:26px!important;font-size:13px!important;padding:0 6px!important}
+.lib-menu{position:fixed;min-width:200px;z-index:45}
+.menu.lib-menu button{flex-direction:row;align-items:center;font-weight:500;color:var(--fg)}
+.menu.lib-menu button.danger{color:var(--danger)}
+.menu.lib-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.menu.lib-menu .mlab{font-size:11px;color:var(--muted);padding:6px 10px 2px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 /* collapsible side panels */
 .panel-toggle{flex:none;width:28px;height:28px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .panel-toggle:hover{border-color:var(--line);color:var(--fg);background:var(--sunk)}
@@ -190,22 +240,55 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .inspector{overflow:hidden}
 .insp-head{display:flex;align-items:stretch;border-bottom:1px solid var(--line);padding-right:6px}
 .insp-head .panel-toggle{align-self:center}
-.tabs{display:flex;flex:1}
-.tab{flex:1;border:0;background:transparent;padding:11px 6px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs{display:flex;flex:1;min-width:0}
+.tab{flex:1;min-width:0;border:0;background:transparent;padding:9px 2px 8px;font-weight:600;font-size:11.5px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tab:hover{color:var(--fg)}
 .tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
-.tabpanel{padding:14px 16px 18px;display:flex;flex-direction:column;gap:16px}
+.tabpanel{padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px}
 .tabpanel .seg{display:flex}
 .tabpanel .seg button{flex:1}
 .group{display:flex;flex-direction:column;gap:10px}
-.group + .group{border-top:1px solid var(--line);padding-top:16px}
+.group + .group{border-top:1px solid var(--line);padding-top:14px}
 .group h3{margin:0;font:600 11.5px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+details.group{display:block}
+details.group > summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:6px;padding:2px 0;user-select:none}
+details.group > summary::-webkit-details-marker{display:none}
+details.group > summary::after{content:'';margin-left:auto;width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+details.group:not([open]) > summary::after{transform:rotate(-45deg)}
+details.group > summary:hover h3{color:var(--fg)}
+.gbody{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.insp-ta{width:100%;min-height:80px;resize:vertical;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--fg);padding:8px 9px;font:inherit;line-height:1.4}
+.insp-ta:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+@media (min-width:861px){
+  .inspector{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+  .insp-body{overflow:auto;overscroll-behavior:contain;min-height:0}
+}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .formula{font:500 12.5px/1.5 var(--f-mono);color:var(--muted);margin:0}
 .msg{margin:0;font-size:12.5px;color:var(--muted)}
 .msg.err{color:var(--danger)}
 .colorpick{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}
 .note-small{font-size:12.5px;color:var(--muted);margin:0}
+
+/* player */
+.player{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.player-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.player-head h2{margin:0 4px 0 0;font:600 11.5px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.pl-go{min-width:86px}
+.pl-go svg{width:14px;height:14px}
+.pl-go.playing{background:var(--danger);border-color:var(--danger)}
+.pl-what{font-size:12.5px;color:var(--muted)}
+.player-grid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 22px}
+.pl-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pl-field select{width:auto;min-width:190px}
+.pl-tempo{min-width:200px}
+.pl-tempo-row{display:flex;align-items:center;gap:10px}
+.pl-tempo-row input{width:130px}
+.pl-tempo-row output{font:500 12.5px var(--f-mono);color:var(--fg);white-space:nowrap}
+.pl-checks{flex-direction:row;gap:16px;align-items:center;padding-bottom:6px}
+#pl-val button{min-width:34px}
+#pl-tip:empty{display:none}
 
 /* scale & chord finder */
 .finder{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px}
@@ -271,9 +354,16 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
   .workbench{--colR:300px;grid-template-columns:minmax(0,1fr) var(--colR)}
   .sheet{grid-column:1 / -1}
   .thumbs{flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}
+  .sheet-body{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:10px 18px;align-items:start}
+  .sheet-body > *{min-width:0}
+  .sheet-body > .lib{grid-row:1 / span 3;max-height:260px}
+  .sheet-body > .sheet-title{border-top:0;padding-top:0}
   .thumbs li{flex:0 0 150px}
 }
 @media (max-width:860px){
+  .sheet-body{display:flex;align-items:stretch}
+  .sheet-body > *{min-width:0}
+  .sheet-body > .lib{max-height:200px}
   .workbench{grid-template-columns:minmax(0,1fr)}
   .tools kbd{display:none}
   #insp-toggle svg{transform:rotate(-90deg)}
@@ -297,7 +387,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 .stepper button:hover:not(:disabled){background:var(--panel)}
 .stepper button:disabled{opacity:.35;cursor:default}
 .stepper output{min-width:22px;text-align:center;font-weight:600;color:var(--fg)}
-.bench.collage .toolbar,.bench.collage .caption-row,.bench.collage .selbar,.bench.collage .hint-row,.bench.collage .finder,.bench.collage #paper{display:none!important}
+.bench.collage .toolbar,.bench.collage .caption-row,.bench.collage .selbar,.bench.collage .hint-row,.bench.collage .finder,.bench.collage .player,.bench.collage #paper{display:none!important}
 .cbar h2{margin:0;font:600 11.5px/1.2 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .cbar .cb-opt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
 .cbar .cb-actions{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
@@ -377,9 +467,11 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 </header>
 
 <main class="workbench">
-  <aside class="sheet" id="sheet-panel" aria-label="Diagrams in this sheet">
-    <div class="sheet-head"><div class="sheet-title"><div class="sheet-kick-row"><label class="sheet-kicker" for="sheet-name">Sheet</label><span id="sheet-count"></span></div><input id="sheet-name" class="sheet-name" type="text" maxlength="60" autocomplete="off" spellcheck="false" title="Click to rename the sheet"></div><h2 class="sheet-rail" id="sheet-rail"></h2><button class="panel-toggle" id="sheet-toggle" aria-controls="sheet-body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button></div>
+  <aside class="sheet" id="sheet-panel" aria-label="Projects, sheets and diagrams">
+    <div class="sheet-head"><div class="lib-head"><span class="sheet-kicker">Projects</span><button class="lib-newp" id="pj-new" title="Start a new project">+ Project</button></div><h2 class="sheet-rail" id="sheet-rail"></h2><button class="panel-toggle" id="sheet-toggle" aria-controls="sheet-body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button></div>
     <div class="sheet-body" id="sheet-body">
+    <ul class="lib" id="lib" aria-label="Projects and their sheets"></ul>
+    <div class="sheet-title"><div class="sheet-kick-row"><label class="sheet-kicker" for="sheet-name">Sheet</label><span id="sheet-count"></span></div><input id="sheet-name" class="sheet-name" type="text" maxlength="60" autocomplete="off" spellcheck="false" title="Click to rename the sheet"></div>
     <ol class="thumbs" id="thumbs"></ol>
     <div class="sheet-actions">
       <div class="new-wrap">
@@ -506,7 +598,48 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
       <button class="btn sm" id="sel-paste" hidden>Paste</button>
       <button class="btn sm danger" id="sel-remove">Remove</button>
     </div>
-    <div class="hint-row" id="hint-row"><p class="hint" id="hint"></p><button class="btn sm" id="d-play" title="Hear the notes on this diagram">▶ Play diagram</button><button class="btn sm" id="hint-paste" hidden>Paste</button></div>
+    <div class="hint-row" id="hint-row"><p class="hint" id="hint"></p><button class="btn sm" id="hint-paste" hidden>Paste</button></div>
+
+    <section class="player" id="player" aria-labelledby="player-title">
+      <div class="player-head">
+        <h2 id="player-title">Play</h2>
+        <button class="btn sm primary pl-go" id="pl-play" title="Play the notes on this diagram (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z" fill="currentColor" stroke="none"/></svg><span>Play</span></button>
+        <span class="pl-what" id="pl-what" aria-live="polite"></span>
+      </div>
+      <div class="player-grid">
+        <div class="pl-field"><span class="fi-lab">Play as</span>
+          <div class="seg" id="pl-mode" role="group" aria-label="Play as"><button data-value="arp" title="One note after another">Arpeggio</button><button data-value="strum" title="All the notes together, like a strummed chord">Strum</button></div>
+        </div>
+        <div class="pl-field" id="pl-order-wrap"><label class="fi-lab" for="pl-order">Order</label>
+          <select id="pl-order">
+            <option value="low">Low to high</option>
+            <option value="high">High to low</option>
+            <option value="updown">Up, then back down</option>
+            <option value="neck">Along the neck, fret by fret</option>
+            <option value="strings">String by string</option>
+            <option value="placed">The order I placed them</option>
+            <option value="clicked">The order I select them</option>
+          </select>
+        </div>
+        <div class="pl-field" id="pl-ring-wrap"><span class="fi-lab">Each note</span>
+          <div class="seg" id="pl-ring" role="group" aria-label="Each note"><button data-value="ring" title="Notes keep sounding over each other">Let ring</button><button data-value="short" title="Each note stops when the next one starts">One at a time</button></div>
+        </div>
+        <div class="pl-field" id="pl-dir-wrap" hidden><span class="fi-lab">Direction</span>
+          <div class="seg" id="pl-dir" role="group" aria-label="Strum direction"><button data-value="down" title="Low string first">Down ↓</button><button data-value="up" title="High string first">Up ↑</button></div>
+        </div>
+        <div class="pl-field pl-tempo"><label class="fi-lab" for="pl-bpm">Tempo</label>
+          <div class="pl-tempo-row"><input type="range" id="pl-bpm" min="40" max="240" step="1"><output id="pl-bpm-v" for="pl-bpm"></output></div>
+        </div>
+        <div class="pl-field"><span class="fi-lab" id="pl-val-lab">Note length</span>
+          <div class="seg" id="pl-val" role="group" aria-labelledby="pl-val-lab"><button data-value="1" title="Quarter notes: one per beat">1/4</button><button data-value="0.5" title="Eighth notes: two per beat">1/8</button><button data-value="0.333" title="Eighth-note triplets: three per beat">Triplet</button><button data-value="0.25" title="Sixteenth notes: four per beat">1/16</button></div>
+        </div>
+        <div class="pl-field pl-checks">
+          <label class="check"><input type="checkbox" id="pl-loop"> Loop</label>
+          <label class="check" id="pl-sel-wrap"><input type="checkbox" id="pl-sel"> Only the selected notes</label>
+        </div>
+      </div>
+      <p class="note-small" id="pl-tip"></p>
+    </section>
 
     <section class="finder" id="finder" aria-labelledby="finder-title">
       <div class="finder-head">
@@ -559,108 +692,154 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 
   <aside class="inspector" id="inspector" aria-label="Settings">
     <div class="insp-head">
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="t-notes" aria-controls="tab-notes" data-tab="notes">Chord shapes</button>
-        <button class="tab" role="tab" id="t-diagram" aria-controls="tab-diagram" data-tab="diagram">Diagram</button>
-        <button class="tab" role="tab" id="t-export" aria-controls="tab-export" data-tab="export">Export</button>
-      </div>
+      <div class="tabs" role="tablist" aria-label="Settings"><button class="tab" role="tab" id="t-shapes" aria-controls="tab-shapes" data-tab="shapes"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8h14M9.7 3v18M14.3 3v18"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/></svg><span>Shapes</span></button><button class="tab" role="tab" id="t-neck" aria-controls="tab-neck" data-tab="neck"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18M8 5v14M14 5v14"/></svg><span>Neck</span></button><button class="tab" role="tab" id="t-style" aria-controls="tab-style" data-tab="style"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.4" fill="currentColor"/><circle cx="14.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="16" cy="13.5" r="1.4" fill="currentColor"/><path d="M11 17a2 2 0 0 1-2-2"/></svg><span>Style</span></button><button class="tab" role="tab" id="t-text" aria-controls="tab-text" data-tab="text"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Text</span></button><button class="tab" role="tab" id="t-export" aria-controls="tab-export" data-tab="export"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Export</span></button></div>
       <span class="rail-label">Settings</span>
       <button class="panel-toggle" id="insp-toggle" aria-controls="insp-body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
     </div>
     <div class="insp-body" id="insp-body">
 
-    <section class="tabpanel" id="tab-notes" role="tabpanel" aria-labelledby="t-notes">
-      <div class="group">
-        <h3>Place a chord shape</h3>
-        <label class="field"><span>Common chords</span><select id="shape-preset"></select></label>
-        <label class="field"><span>Frets, low string to high</span><input type="text" id="shape-input" class="mono" placeholder="x02020  or  8 10 10 9 8 8" autocomplete="off" spellcheck="false"></label>
-        <div class="btn-row"><button class="btn primary" id="shape-go">Place shape</button></div>
-        <p class="msg" id="shape-msg">Use x for a muted string and 0 for an open one. The chord gets named for you.</p>
-      </div>
-      <div class="group">
-        <h3>Clear</h3>
-        <div class="btn-row"><button class="btn" id="clear-notes">Clear notes</button><button class="btn" id="clear-marks">Clear barres and arrows</button></div>
-      </div>
+    <section class="tabpanel" id="tab-shapes" role="tabpanel" aria-labelledby="t-shapes">
+      <details class="group" data-g="place" open>
+        <summary><h3>Place a chord shape</h3></summary>
+        <div class="gbody">
+          <label class="field"><span>Common chords</span><select id="shape-preset"></select></label>
+          <label class="field"><span>Frets, low string to high</span><input type="text" id="shape-input" class="mono" placeholder="x02020  or  8 10 10 9 8 8" autocomplete="off" spellcheck="false"></label>
+          <div class="btn-row"><button class="btn primary" id="shape-go">Place shape</button></div>
+          <p class="msg" id="shape-msg">Use x for a muted string and 0 for an open one. The chord gets named for you.</p>
+        </div>
+      </details>
+      <details class="group" data-g="clear" open>
+        <summary><h3>Clear</h3></summary>
+        <div class="gbody">
+          <div class="btn-row"><button class="btn" id="clear-notes">Clear notes</button><button class="btn" id="clear-marks">Clear barres and arrows</button></div>
+        </div>
+      </details>
     </section>
 
-    <section class="tabpanel" id="tab-diagram" role="tabpanel" aria-labelledby="t-diagram" hidden>
-      <div class="group">
-        <h3>Text</h3>
-        <label class="field"><span>Title</span><input type="text" id="d-title" data-bind="title" maxlength="60" autocomplete="off"></label>
-        <label class="field"><span>Subtitle</span><input type="text" id="d-subtitle" data-bind="subtitle" maxlength="90" autocomplete="off"></label>
-      </div>
-      <div class="group">
-        <h3>Neck</h3>
-        <div class="field"><span>Orientation</span>
-          <div class="seg" data-bind="orientation"><button data-value="horizontal">Horizontal</button><button data-value="vertical">Vertical</button></div>
+    <section class="tabpanel" id="tab-neck" role="tabpanel" aria-labelledby="t-neck" hidden>
+      <details class="group" data-g="frets" open>
+        <summary><h3>Frets shown</h3></summary>
+        <div class="gbody">
+          <div class="row2">
+            <label class="field"><span>Start at fret</span><input type="number" id="d-start" data-bind="fretStart" min="0" max="24"></label>
+            <label class="field"><span>Frets shown</span><input type="number" id="d-count" data-bind="fretCount" min="1" max="24"></label>
+          </div>
         </div>
-        <div class="row2">
-          <label class="field"><span>Start at fret</span><input type="number" id="d-start" data-bind="fretStart" min="0" max="24"></label>
-          <label class="field"><span>Frets shown</span><input type="number" id="d-count" data-bind="fretCount" min="1" max="24"></label>
+      </details>
+      <details class="group" data-g="layout" open>
+        <summary><h3>Layout</h3></summary>
+        <div class="gbody">
+          <div class="field"><span>Orientation</span>
+            <div class="seg" data-bind="orientation"><button data-value="horizontal">Horizontal</button><button data-value="vertical">Vertical</button></div>
+          </div>
+          <div class="field"><span>Fret spacing</span>
+            <div class="seg" data-bind="spacing"><button data-value="tapered">Tapered</button><button data-value="even">Even</button></div>
+          </div>
+          <label class="field"><span>Neck length</span><input type="range" id="d-neck" data-bind="neck" min="0.6" max="1.6" step="0.05"></label>
+          <label class="field"><span>Note size</span><input type="range" id="d-notesize" data-bind="noteSize" min="0.6" max="1.3" step="0.05"></label>
+          <label class="check"><input type="checkbox" id="d-lefty" data-bind="lefty"> Left-handed</label>
+          <label class="check" id="flip-wrap"><input type="checkbox" id="d-flip" data-bind="flipStrings"> Low string on top</label>
         </div>
-        <div class="field"><span>Fret spacing</span>
-          <div class="seg" data-bind="spacing"><button data-value="tapered">Tapered</button><button data-value="even">Even</button></div>
+      </details>
+      <details class="group" data-g="tuning" open>
+        <summary><h3>Tuning</h3></summary>
+        <div class="gbody">
+          <label class="field"><span>Instrument</span><select id="d-tuning" data-bind="tuningPreset"></select></label>
+          <label class="field"><span>Strings, low to high</span><input type="text" id="d-tuning-text" class="mono" data-bind="tuningText" autocomplete="off" spellcheck="false"></label>
+          <p class="msg err" id="tuning-msg" hidden></p>
         </div>
-        <label class="field"><span>Neck length</span><input type="range" id="d-neck" data-bind="neck" min="0.6" max="1.6" step="0.05"></label>
-        <label class="field"><span>Note size</span><input type="range" id="d-notesize" data-bind="noteSize" min="0.6" max="1.3" step="0.05"></label>
-        <label class="check"><input type="checkbox" id="d-lefty" data-bind="lefty"> Left-handed</label>
-        <label class="check" id="flip-wrap"><input type="checkbox" id="d-flip" data-bind="flipStrings"> Low string on top</label>
-      </div>
-      <div class="group">
-        <h3>Tuning</h3>
-        <label class="field"><span>Instrument</span><select id="d-tuning" data-bind="tuningPreset"></select></label>
-        <label class="field"><span>Strings, low to high</span><input type="text" id="d-tuning-text" class="mono" data-bind="tuningText" autocomplete="off" spellcheck="false"></label>
-        <p class="msg err" id="tuning-msg" hidden></p>
-      </div>
-      <div class="group">
-        <h3>Colors</h3>
-        <div class="field"><span>Note colors</span>
-          <div class="seg" data-bind="colorMode"><button data-value="role">Root and tones</button><button data-value="interval">By interval</button></div>
+      </details>
+    </section>
+
+    <section class="tabpanel" id="tab-style" role="tabpanel" aria-labelledby="t-style" hidden>
+      <details class="group" data-g="labels" open>
+        <summary><h3>Labels</h3></summary>
+        <div class="gbody">
+          <label class="field"><span>On the notes</span>
+            <select data-bind="labels">
+              <option value="interval">Intervals (R, M3, P5)</option>
+              <option value="degree">Degrees (1, 3, 5)</option>
+              <option value="note">Note names</option>
+              <option value="finger">Fingers</option>
+              <option value="none">No labels</option>
+            </select>
+          </label>
+          <div class="field"><span>Sharps or flats</span>
+            <div class="seg" data-bind="accidentals"><button data-value="auto">Auto</button><button data-value="sharps">Sharps ♯</button><button data-value="flats">Flats ♭</button></div>
+          </div>
         </div>
-        <div class="row2" id="role-colors">
-          <label class="colorpick"><input type="color" id="d-rootc" data-bind="rootColor"> Root</label>
-          <label class="colorpick"><input type="color" id="d-tonec" data-bind="toneColor"> Other notes</label>
+      </details>
+      <details class="group" data-g="colors" open>
+        <summary><h3>Note colors</h3></summary>
+        <div class="gbody">
+          <div class="seg" data-bind="colorMode" aria-label="Note colors"><button data-value="role">Root and tones</button><button data-value="interval">By interval</button></div>
+          <div class="row2" id="role-colors">
+            <label class="colorpick"><input type="color" id="d-rootc" data-bind="rootColor"> Root</label>
+            <label class="colorpick"><input type="color" id="d-tonec" data-bind="toneColor"> Other notes</label>
+          </div>
+          <div class="field" id="iv-wrap"><span>Interval colors</span>
+            <div class="ivgrid" id="iv-colors"></div>
+            <div class="btn-row"><button class="linkbtn" id="iv-reset">Reset to default</button><button class="linkbtn" id="iv-all">Use on every diagram</button></div>
+          </div>
+          <p class="note-small" id="iv-lock" hidden>Interval and degree labels always use interval colors. To use root and tone colors, set labels to Note names, Fingers or No labels.</p>
         </div>
-        <div class="field" id="iv-wrap"><span>Interval colors</span>
-          <div class="ivgrid" id="iv-colors"></div>
-          <div class="btn-row"><button class="linkbtn" id="iv-reset">Reset to default</button><button class="linkbtn" id="iv-all">Use on every diagram</button></div>
+      </details>
+      <details class="group" data-g="look" open>
+        <summary><h3>Fretboard</h3></summary>
+        <div class="gbody">
+          <div class="row2">
+            <label class="field"><span>Wood</span><select id="d-theme" data-bind="theme"></select></label>
+            <label class="field"><span>Background</span><select id="d-bg" data-bind="bg"></select></label>
+          </div>
+          <label class="field"><span>Fret numbers</span>
+            <select id="d-fretnums" data-bind="fretNumbers">
+              <option value="inlay">At inlay frets</option>
+              <option value="all">Every fret</option>
+              <option value="start">Starting fret only</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="d-inlays" data-bind="inlays"> Inlay dots</label>
+          <label class="check"><input type="checkbox" id="d-names" data-bind="stringNames"> String names</label>
         </div>
-        <p class="note-small" id="iv-lock" hidden>Interval and degree labels always use interval colors. To use root and tone colors, set labels to Note names, Fingers or No labels.</p>
-        <div class="field"><span>Sharps or flats</span>
-          <div class="seg" data-bind="accidentals"><button data-value="auto">Auto</button><button data-value="sharps">Sharps ♯</button><button data-value="flats">Flats ♭</button></div>
+      </details>
+    </section>
+
+    <section class="tabpanel" id="tab-text" role="tabpanel" aria-labelledby="t-text" hidden>
+      <details class="group" data-g="titles" open>
+        <summary><h3>Title</h3></summary>
+        <div class="gbody">
+          <label class="field"><span>Title</span><input type="text" id="d-title" data-bind="title" maxlength="60" autocomplete="off"></label>
+          <label class="field"><span>Subtitle</span><input type="text" id="d-subtitle" data-bind="subtitle" maxlength="90" autocomplete="off"></label>
         </div>
-      </div>
-      <div class="group">
-        <h3>Look</h3>
-        <div class="row2">
-          <label class="field"><span>Fretboard</span><select id="d-theme" data-bind="theme"></select></label>
-          <label class="field"><span>Background</span><select id="d-bg" data-bind="bg"></select></label>
+      </details>
+      <details class="group" data-g="caption" open>
+        <summary><h3>Note under the diagram</h3></summary>
+        <div class="gbody">
+          <label class="field"><span>Text</span><textarea class="insp-ta" data-bind="caption" rows="4" maxlength="600" placeholder="A tip or a short explanation"></textarea></label>
+          <div class="field"><span>Show as</span>
+            <div class="seg" data-bind="captionStyle"><button data-value="plain">Plain text</button><button data-value="tip">Tip box</button></div>
+          </div>
+          <p class="note-small">You can also type it in the box under the diagram.</p>
         </div>
-        <label class="field"><span>Fret numbers</span>
-          <select id="d-fretnums" data-bind="fretNumbers">
-            <option value="inlay">At inlay frets</option>
-            <option value="all">Every fret</option>
-            <option value="start">Starting fret only</option>
-            <option value="none">None</option>
-          </select>
-        </label>
-        <label class="check"><input type="checkbox" id="d-inlays" data-bind="inlays"> Inlay dots</label>
-        <label class="check"><input type="checkbox" id="d-names" data-bind="stringNames"> String names</label>
-      </div>
+      </details>
     </section>
 
     <section class="tabpanel" id="tab-export" role="tabpanel" aria-labelledby="t-export" hidden>
-      <div class="group">
-        <h3>This diagram</h3>
+      <details class="group" data-g="ex-one" open>
+        <summary><h3>This diagram</h3></summary>
+        <div class="gbody">
         <div class="field"><span>Image size</span>
           <div class="seg" data-pref="scale"><button data-value="1">1×</button><button data-value="2">2×</button><button data-value="3">3×</button><button data-value="4">4×</button></div>
           <span class="note-small" id="px-info"></span>
         </div>
         <label class="check"><input type="checkbox" id="pref-transparent" data-pref="transparent"> Transparent background</label>
         <div class="btn-row"><button class="btn primary" id="ex-png">Download PNG</button><button class="btn" id="ex-svg">SVG</button><button class="btn" id="ex-copy">Copy image</button></div>
-      </div>
-      <div class="group">
-        <h3>Whole sheet, ready to print</h3>
+        </div>
+      </details>
+      <details class="group" data-g="ex-sheet" open>
+        <summary><h3>Whole sheet, ready to print</h3></summary>
+        <div class="gbody">
         <div class="field"><span>Paper</span><div class="seg" data-pref="paper"><button data-value="a4">A4</button><button data-value="letter">US Letter</button></div></div>
         <div class="field"><span>Page</span><div class="seg" data-pref="pageOrient"><button data-value="portrait">Portrait</button><button data-value="landscape">Landscape</button></div></div>
         <label class="field"><span>Diagrams per page</span>
@@ -678,7 +857,8 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
         <div class="btn-row"><button class="btn primary" id="ex-pdf">Download PDF</button><button class="btn" id="ex-print" hidden>Print</button></div>
         <p class="note-small">To put several diagrams on one page in your own arrangement, use <button class="linkbtn" id="ex-collage">Collage</button>.</p>
         <p class="note-small" id="print-note">The PDF is 300 dpi. Open it and print from your PDF viewer.</p>
-      </div>
+        </div>
+      </details>
       <div class="group" hidden style="display:none" aria-hidden="true"><!-- kept for the File menu, which runs these buttons -->
         <h3>Sheet file</h3>
         <p class="note-small">This browser keeps your sheet between visits. Save a copy to back it up or open it on another computer.</p>
@@ -690,6 +870,7 @@ input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-rad
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="menu lib-menu" id="lib-menu" role="menu" hidden></div>
 <input type="file" id="file-open" accept=".json,application/json" hidden>
 </div>
 <div id="print-root" aria-hidden="true"></div>
@@ -901,7 +1082,7 @@ function normalizeSheet(o){
     size:pick({natural:'same',width:'fit'}[c.size]||c.size,['fit','same'],'fit'),gap:pick(c.gap,['s','m','l'],'m'),title:c.title!==false,
     paper:pick(c.paper,['a4','letter'],'a4'),orient:pick(c.orient,['portrait','landscape'],'portrait'),
     skip:Array.isArray(c.skip)?c.skip.filter(x=>typeof x==='string').slice(0,200):[],span};
-  return {name:typeof o.name==='string'&&o.name.trim()?o.name.slice(0,60):'Untitled sheet',diagrams,active:intIn(o.active,0,diagrams.length-1)?o.active:0,collage,
+  return {id:typeof o.id==='string'&&o.id?o.id.slice(0,40):uid(),name:typeof o.name==='string'&&o.name.trim()?o.name.slice(0,60):'Untitled sheet',diagrams,active:intIn(o.active,0,diagrams.length-1)?o.active:0,collage,
     ivColors:validIvColors(o.ivColors)};
 }
 /* a blank diagram of the given kind: it keeps the instrument and key of `base`, but starts from the default colors
@@ -1313,7 +1494,7 @@ function openMidi(t){
 /* play MIDI numbers, `gap` seconds apart */
 function playMidi(list,gap){
   if(!prefs.sound||!list.length||!audio()) return;
-  stopSound();
+  stopPlayer();stopSound();
   const t0=actx.currentTime+0.03,level=gap<0.1?Math.min(1,1.8/Math.sqrt(list.length)/1.4):0.9;
   list.forEach((m,i)=>{
     const src=actx.createBufferSource(),g=actx.createGain();
@@ -1324,13 +1505,102 @@ function playMidi(list,gap){
 const midiOf=(d,n)=>openMidi(d.tuning)[n.s]+n.f;
 const strum=(d,frets)=>{const o=openMidi(d.tuning);playMidi(frets.map((f,s)=>f==='x'?null:o[s]+f).filter(x=>x!=null),0.032);};
 const run=(d,notes)=>playMidi(Array.from(new Set(notes.map(n=>midiOf(d,n)))).sort((a,b)=>a-b),0.24);
-/* a chord (one note per string) is strummed; anything else is played note by note */
-function playDiagram(){
-  const d=active(),all=d.notes.concat(finderLayer(d).notes.filter(n=>n.style!=='faded')).filter(n=>n.shape!=='x');
-  if(d.finder.kind==='chord'&&d.finder.voicing) return strum(d,d.finder.voicing);
-  const strings=new Set(all.map(n=>n.s));
-  if(d.finder.kind==='off'&&strings.size===all.length) playMidi(all.map(n=>midiOf(d,n)).sort((a,b)=>a-b),0.032);
-  else run(d,all);
+/* ---------- the player: the diagram's notes as an arpeggio or a strum ---------- */
+let player=null,playingKeys=new Set();
+/* the notes to play, in the chosen order: {k (selection key), s, f, m (MIDI)} */
+function playList(d){
+  const P=prefs.play,o=openMidi(d.tuning);
+  let all=d.notes.filter(n=>n.shape!=='x').map((n,i)=>({k:'note:'+n.id,s:n.s,f:n.f,i}))
+    .concat(finderLayer(d).notes.filter(n=>n.shape!=='x'&&n.style!=='faded').map((n,i)=>({k:'fnote:'+n.s+':'+n.f,s:n.s,f:n.f,i:10000+i})));
+  all.forEach(x=>{x.m=o[x.s]+x.f;});
+  const selKeys=selList().map(keyOf);
+  if(P.mode==='arp'&&P.order==='clicked'){
+    const m=new Map(all.map(x=>[x.k,x])),L=selKeys.map(k=>m.get(k)).filter(Boolean);
+    return {list:L,sel:true};
+  }
+  let sel=false;
+  if(P.onlySel&&selKeys.length){const ks=new Set(selKeys),f=all.filter(x=>ks.has(x.k));if(f.length){all=f;sel=true;}}
+  const byPitch=(a,b)=>a.m-b.m||a.s-b.s;
+  if(P.mode==='strum'){all.sort((a,b)=>a.s-b.s||a.f-b.f);if(P.dir==='up') all.reverse();return {list:all,sel};}
+  switch(P.order){
+    case 'high':all.sort(byPitch).reverse();break;
+    case 'updown':{all.sort(byPitch);const back=all.slice(0,-1).reverse();all=all.concat(P.loop?back.slice(0,-1):back);break;}
+    case 'neck':all.sort((a,b)=>a.f-b.f||a.s-b.s);break;
+    case 'strings':all.sort((a,b)=>a.s-b.s||a.f-b.f);break;
+    case 'placed':all.sort((a,b)=>a.i-b.i);break;
+    default:all.sort(byPitch);
+  }
+  return {list:all,sel};
+}
+/* schedules plucks: {m, t (audio time), dur (seconds, 0 = ring out), level} */
+function pluckAt(evs){
+  for(const ev of evs){
+    const src=actx.createBufferSource(),g=actx.createGain();
+    src.buffer=pluckBuffer(ev.m);src.connect(g);g.connect(master);
+    g.gain.setValueAtTime(ev.level,ev.t);
+    if(ev.dur){const end=ev.t+ev.dur;g.gain.setValueAtTime(ev.level,Math.max(ev.t,end-0.05));g.gain.linearRampToValueAtTime(0.0001,end);src.stop(end+0.02);}
+    src.start(ev.t);
+    const v={src,g};voices.push(v);src.onended=()=>{const i=voices.indexOf(v);if(i>=0) voices.splice(i,1);};
+  }
+}
+function setPlaying(keys){playingKeys=keys;scheduleStage();}
+function stopPlayer(){
+  if(!player) return;
+  player.timers.forEach(clearTimeout);player=null;
+  setPlaying(new Set());syncPlayer();
+}
+function startPlayer(){
+  stopPlayer();
+  if(!prefs.sound){toast('Sound is off. Turn it on with the Sound button at the top.');return;}
+  const d=active(),{list}=playList(d);
+  if(!list.length){
+    toast(prefs.play.order==='clicked'&&prefs.play.mode==='arp'?'Select notes in the order you want to hear them: click the first, then Shift-click the others.':'There are no notes on this diagram to play.');
+    return;
+  }
+  if(!audio()) return;
+  stopSound();
+  const P=prefs.play,beat=60/P.bpm*P.val,me={timers:[]};player=me;
+  const at=(sec,fn)=>me.timers.push(setTimeout(()=>{if(player===me) fn();},Math.max(0,sec*1000)));
+  const round=()=>{
+    if(player!==me) return;
+    const t0=actx.currentTime+0.06,lead=t0-actx.currentTime;
+    if(P.mode==='strum'){
+      const gap=0.035,level=Math.min(1,1.8/Math.sqrt(list.length)/1.4),len=P.loop?beat:0;
+      pluckAt(list.map((x,i)=>({m:x.m,t:t0+i*gap,dur:len?Math.max(0.1,len-i*gap):0,level})));
+      at(lead,()=>setPlaying(new Set(list.map(x=>x.k))));
+      if(P.loop) at(lead+beat,round);
+      else at(lead+Math.max(0.8,list.length*gap+0.5),()=>{player=null;setPlaying(new Set());syncPlayer();});
+      return;
+    }
+    pluckAt(list.map((x,i)=>({m:x.m,t:t0+i*beat,dur:P.ring==='ring'?0:beat*0.95,level:0.9})));
+    list.forEach((x,i)=>at(lead+i*beat,()=>setPlaying(new Set([x.k]))));
+    const total=list.length*beat;
+    if(P.loop) at(lead+total,round);
+    else at(lead+total+(P.ring==='ring'?0.4:0.05),()=>{player=null;setPlaying(new Set());syncPlayer();});
+  };
+  round();syncPlayer();
+}
+const orderWords={low:'low to high',high:'high to low',updown:'up and back down',neck:'along the neck',strings:'string by string',placed:'in the order placed',clicked:'in the order selected'};
+function syncPlayer(){
+  const P=prefs.play,d=active(),strum=P.mode==='strum';
+  const btn=$('#pl-play');btn.classList.toggle('playing',!!player);
+  btn.querySelector('span').textContent=player?'Stop':'Play';
+  btn.querySelector('path').setAttribute('d',player?'M7 7h10v10H7z':'M7 5v14l12-7z');
+  btn.setAttribute('aria-pressed',String(!!player));
+  [['#pl-mode',P.mode],['#pl-ring',P.ring],['#pl-dir',P.dir],['#pl-val',String(P.val)]].forEach(([id,v])=>$$(id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===v))));
+  $('#pl-order').value=P.order;
+  $('#pl-order-wrap').hidden=strum;$('#pl-ring-wrap').hidden=strum;$('#pl-dir-wrap').hidden=!strum;
+  const bi=$('#pl-bpm');if(document.activeElement!==bi) bi.value=P.bpm;
+  $('#pl-bpm-v').textContent=`${P.bpm} BPM`;
+  $('#pl-val-lab').textContent=strum?'Strum every':'Note length';
+  $('#pl-loop').checked=P.loop;$('#pl-sel').checked=P.onlySel;
+  const clicked=!strum&&P.order==='clicked';
+  $('#pl-sel-wrap').hidden=clicked;
+  const {list,sel}=playList(d),n=new Set(list.map(x=>x.k)).size;
+  $('#pl-what').textContent=!n?(clicked?'Select notes to set the order':'No notes to play'):
+    strum?`${n} note${n>1?'s':''} strummed ${P.dir==='down'?'down':'up'}${sel?' (selection)':''}`:
+    `${n} note${n>1?'s':''} ${orderWords[P.order]}${sel&&!clicked?' (selection)':''}`;
+  $('#pl-tip').textContent=clicked?'Click the first note, then Shift-click the others in the order you want. They play in that order.':'';
 }
 function playFinder(){
   const d=active(),def=finderDef(d);if(!def) return;
@@ -1601,6 +1871,7 @@ function buildScene(d,ui){
     }
   };
   const ring=(x,y,col,dash)=>add({t:'path',d:circlePath(x,y,r*1.34),fill:'none',stroke:col,sw:2.4,dash:dash||'5 4',ui:true});
+  const playRing=(x,y)=>{add({t:'path',d:circlePath(x,y,r*1.5),fill:'rgba(245,165,36,0.22)',ui:true});add({t:'path',d:circlePath(x,y,r*1.3),fill:'none',stroke:'#F5A524',sw:R(r*0.2),ui:true});};
 
   // barres (under notes)
   for(const b0 of layer.barres.concat(d.barres)){
@@ -1626,6 +1897,7 @@ function buildScene(d,ui){
     const u=G.uOf(f);if(u==null) continue;
     const p=G.map(u,G.vOf(s));
     drawMarker(p.x,p.y,n,s,f,{hit:{k:'fnote',id:key}});
+    if(ui&&ui.playKeys&&ui.playKeys.has('fnote:'+key)) playRing(p.x,p.y);
     if(sk&&sk.has('fnote:'+key)) ring(p.x,p.y,UI_BLUE);
     else if(ui&&ui.eraseHit&&ui.eraseHit.k==='fnote'&&ui.eraseHit.id===key) ring(p.x,p.y,UI_RED);
   }
@@ -1637,6 +1909,7 @@ function buildScene(d,ui){
     const u=G.uOf(f);if(u==null) continue;
     const p=G.map(u,G.vOf(s));
     drawMarker(p.x,p.y,n,s,f,{hit:{k:'note',id:n.id}});
+    if(ui&&ui.playKeys&&ui.playKeys.has('note:'+n.id)) playRing(p.x,p.y);
     if(sk&&sk.has('note:'+n.id)) ring(p.x,p.y,UI_BLUE);
     else if(ui&&ui.eraseHit&&ui.eraseHit.id===n.id) ring(p.x,p.y,UI_RED);
   }
@@ -1863,11 +2136,12 @@ async function fontsReady(){
 }
 
 /* ================= persistence ================= */
-const LS_SHEET='fretmark.sheet.v1',LS_PREFS='fretmark.prefs.v1';
+const LS_SHEET='fretmark.sheet.v1',LS_PREFS='fretmark.prefs.v1',LS_LIB='fretmark.library.v1';
 function load(k){try{const s=localStorage.getItem(k);return s?JSON.parse(s):null;}catch(e){return null;}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 let saveTimer=0;
-function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>store(LS_SHEET,sheet),350);}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveLibNow,350);}
+function saveLibNow(){clearTimeout(saveTimer);putSheet();store(LS_LIB,library);}
 function savePrefs(){store(LS_PREFS,prefs);}
 
 function sampleSheet(){
@@ -1895,14 +2169,54 @@ function sampleSheet(){
 }
 
 /* ================= app state ================= */
-let sheet=normalizeSheet(load(LS_SHEET))||normalizeSheet(sampleSheet());
+/* ---------- the library: projects, each holding one or more sheets ---------- */
+function normalizeProject(o){
+  if(!o||typeof o!=='object') return null;
+  const sheets=(Array.isArray(o.sheets)?o.sheets:[]).slice(0,100).map(normalizeSheet).filter(Boolean);
+  return {id:typeof o.id==='string'&&o.id?o.id.slice(0,40):uid(),name:typeof o.name==='string'&&o.name.trim()?o.name.slice(0,60):'Untitled project',open:o.open!==false,sheets};
+}
+function normalizeLibrary(o){
+  if(!o||typeof o!=='object'||!Array.isArray(o.projects)) return null;
+  const projects=o.projects.slice(0,100).map(normalizeProject).filter(Boolean);
+  if(!projects.length) return null;
+  const seen=new Set();
+  for(const P of projects){if(seen.has(P.id)) P.id=uid();seen.add(P.id);for(const S of P.sheets){if(seen.has(S.id)) S.id=uid();seen.add(S.id);}}
+  const c=o.cur&&typeof o.cur==='object'?o.cur:{};
+  let P=projects.find(x=>x.id===c.p&&x.sheets.some(y=>y.id===c.s));
+  let S=P&&P.sheets.find(y=>y.id===c.s);
+  if(!S){P=projects.find(x=>x.sheets.length);S=P&&P.sheets[0];}
+  if(!S){P=projects[0];S=normalizeSheet(sampleSheet());S.name='Untitled sheet';P.sheets.push(S);}
+  return {projects,cur:{p:P.id,s:S.id}};
+}
+function loadLibrary(){
+  const L=normalizeLibrary(load(LS_LIB));if(L) return L;
+  /* first visit, or a sheet saved before projects existed: it becomes the first sheet of "My project" */
+  const S=normalizeSheet(load(LS_SHEET))||normalizeSheet(sampleSheet());
+  const P={id:uid(),name:'My project',open:true,sheets:[S]};
+  return {projects:[P],cur:{p:P.id,s:S.id}};
+}
+let library=loadLibrary();
+const curProject=()=>library.projects.find(x=>x.id===library.cur.p);
+let sheet=curProject().sheets.find(x=>x.id===library.cur.s);
+/* undo swaps in a fresh copy of the sheet; this puts the current one back in its project */
+function putSheet(){
+  const P=curProject();if(!P) return;
+  const i=P.sheets.findIndex(x=>x.id===sheet.id);
+  if(i>=0) P.sheets[i]=sheet;
+}
 const prefs=Object.assign({tool:'note',brush:{color:null,shape:'circle',style:'solid'},tab:'notes',scale:2,transparent:false,paper:'a4',pageOrient:'portrait',perPage:'1x3',sheetOpen:true,inspOpen:true,recent:[],lastCustom:null,collage:false,sound:true,vgroup:'main'},load(LS_PREFS)||{});
 prefs.recent=Array.isArray(prefs.recent)?prefs.recent.filter(isHex).map(c=>c.toLowerCase()).slice(0,5):[];
 if(!isHex(prefs.lastCustom)) prefs.lastCustom=null;
 if(!prefs.brush||typeof prefs.brush!=='object') prefs.brush={};
 prefs.brush={color:isHex(prefs.brush.color)?prefs.brush.color:null,shape:SHAPES.includes(prefs.brush.shape)&&prefs.brush.shape!=='x'?prefs.brush.shape:'circle',style:STYLES.includes(prefs.brush.style)?prefs.brush.style:'solid'};
 if(!['select','note','erase','barre','arrow','mute'].includes(prefs.tool)) prefs.tool='note';
-if(!['notes','diagram','export'].includes(prefs.tab)) prefs.tab='notes';
+{const P=prefs.play&&typeof prefs.play==='object'?prefs.play:{},pk=(v,l,d)=>l.includes(v)?v:d;
+ prefs.play={mode:pk(P.mode,['arp','strum'],'arp'),order:pk(P.order,['low','high','updown','neck','strings','placed','clicked'],'low'),
+   ring:pk(P.ring,['ring','short'],'ring'),dir:pk(P.dir,['down','up'],'down'),bpm:Number.isFinite(+P.bpm)?clamp(Math.round(+P.bpm),40,240):100,
+   val:pk(+P.val,[1,0.5,0.333,0.25],0.5),loop:!!P.loop,onlySel:!!P.onlySel};}
+prefs.tab={notes:'shapes',diagram:'neck'}[prefs.tab]||prefs.tab;
+if(!['shapes','neck','style','text','export'].includes(prefs.tab)) prefs.tab='shapes';
+prefs.folded=Array.isArray(prefs.folded)?prefs.folded.filter(x=>typeof x==='string').slice(0,40):[];
 if(![1,2,3,4].includes(+prefs.scale)) prefs.scale=2;
 
 let placing=false,lastCell=null;
@@ -1946,7 +2260,7 @@ const downloadsP=IN_VIEWER?Promise.resolve(window.claude.use('downloads')).catch
 
 /* ================= rendering the UI ================= */
 function uiState(){
-  const u={selKeys:new Set(selList().map(keyOf)),brush:prefs.brush,brushColor:prefs.brush.color};
+  const u={selKeys:new Set(selList().map(keyOf)),brush:prefs.brush,brushColor:prefs.brush.color,playKeys:playingKeys};
   if(ptr){
     if(ptr.mode==='move'&&ptr.moved) u.moving={id:ptr.id,to:ptr.cur};
     if(ptr.mode==='gmove'&&ptr.moved) u.gmove={keys:new Set(ptr.items.map(keyOf)),ds:ptr.ds,df:ptr.df};
@@ -2062,7 +2376,7 @@ function syncControls(){
     el.querySelector('span').textContent=fLabel(d,i,1);el.classList.toggle('in',inF.has(i));
   });
   const sn=$('#sheet-name');if(document.activeElement!==sn) sn.value=sheet.name;
-  $('#sheet-rail').textContent=sheet.name;document.title=`${sheet.name} · Fretmark`;
+  document.title=`${sheet.name} · Fretmark`;
   $$('[data-pref]').forEach(el=>{
     const v=prefs[el.dataset.pref];
     if(el.classList.contains('seg')) $$('button[data-value]',el).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===String(v))));
@@ -2123,6 +2437,7 @@ function countLabel(c){
   return out.join(', ')||'nothing';
 }
 function renderSelBar(){
+  syncPlayer();
   const d=active(),L=selList().filter(h=>findItem(d,h)),bar=$('#selbar');
   bar.hidden=!L.length;$('#hint-row').hidden=!!L.length;
   const hp=$('#hint-paste');hp.hidden=!clip;if(clip) hp.textContent=`Paste ${countLabel(clip)}`;
@@ -2249,12 +2564,35 @@ function renderFinder(){
   }).join('');
   box.scrollLeft=keep;
 }
+const LIB_ICON={
+  folder:'<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  sheet:'<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  chev:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>'};
+function renderLib(){
+  const el=$('#lib');if(el.querySelector('.lib-rename')) return;
+  const fa=document.activeElement,fk=fa&&el.contains(fa)?[fa.closest('[data-p]')?.dataset.p,fa.closest('[data-s]')?.dataset.s,fa.dataset.act]:null;
+  el.innerHTML=library.projects.map(P=>{
+    const pn=esc(P.name),cur=P.id===library.cur.p;
+    const rows=P.sheets.map(S0=>{
+      const on=cur&&S0.id===sheet.id,S=on?sheet:S0,sn=esc(S.name);
+      return `<li class="lib-row lib-srow${on?' on':''}" data-s="${esc(S.id)}"><button class="lib-name" data-act="opens" title="${sn}"${on?' aria-current="page"':''}>${LIB_ICON.sheet}<span>${sn}</span></button><span class="lib-n" title="${S.diagrams.length} diagram${S.diagrams.length===1?'':'s'}">${S.diagrams.length}</span><button class="lib-more" data-act="menu" data-kind="s" aria-haspopup="menu" aria-expanded="false" aria-label="More for sheet ${sn}">⋯</button></li>`;
+    }).join('');
+    return `<li class="lib-proj" data-p="${esc(P.id)}"><div class="lib-row lib-prow"><button class="lib-tw" data-act="toggle" aria-expanded="${P.open}" aria-label="${P.open?'Fold':'Unfold'} ${pn}">${LIB_ICON.chev}</button><button class="lib-name" data-act="toggle" title="${pn}">${LIB_ICON.folder}<span>${pn}</span></button><span class="lib-n" title="${P.sheets.length} sheet${P.sheets.length===1?'':'s'}">${P.sheets.length}</span><button class="lib-more" data-act="menu" data-kind="p" aria-haspopup="menu" aria-expanded="false" aria-label="More for project ${pn}">⋯</button></div>`+
+      (P.open?`<ul>${rows||'<li class="lib-empty">No sheets yet</li>'}<li><button class="lib-add" data-act="newsheet">+ New sheet</button></li></ul>`:'')+'</li>';
+  }).join('');
+  if(fk){
+    const sel=(fk[1]?`[data-s="${CSS.escape(fk[1])}"]`:fk[0]?`[data-p="${CSS.escape(fk[0])}"] > .lib-prow`:'')+(fk[2]?` [data-act="${fk[2]}"]`:'');
+    const n=sel&&el.querySelector(sel);if(n) n.focus();
+  }
+  const P=curProject();
+  $('#sheet-rail').textContent=(P?P.name+' / ':'')+sheet.name;
+}
 function renderAll(){
   const d=active();
   // a color picked on one diagram is not carried to the next: the brush goes back to automatic colors
-  if(d.id!==lastActiveId){lastActiveId=d.id;setSel([]);if(prefs.brush.color){prefs.brush.color=null;savePrefs();}}
+  if(d.id!==lastActiveId){lastActiveId=d.id;setSel([]);stopPlayer();if(prefs.brush.color){prefs.brush.color=null;savePrefs();}}
   pruneSel();
-  renderCollage();renderStage();renderThumbs();syncControls();syncBrush();renderSelBar();renderFinder();syncExportInfo();
+  renderLib();renderCollage();renderStage();renderThumbs();syncControls();syncBrush();renderSelBar();renderFinder();syncExportInfo();
   $('#undo').disabled=!undoStack.length;$('#redo').disabled=!redoStack.length;
 }
 
@@ -2727,10 +3065,12 @@ $('#hint-paste').addEventListener('click',startPlacing);
 /* menu bar: File, Edit, Diagram, View */
 const ed=()=>!prefs.collage;
 const ACT={
-  newSheet:{run:()=>$('#file-new').click()},
+  newSheet:{run:()=>newSheet()},
+  newProject:{run:newProject},
+  saveProject:{run:()=>exportProject(library.cur.p)},
   open:{run:()=>$('#file-open-btn').click()},
   save:{run:()=>$('#file-save').click()},
-  rename:{run:()=>{togglePanel('sheet',true);const i=$('#sheet-name');i.focus();i.select();}},
+  rename:{run:()=>{togglePanel('sheet',true);startRename('s',sheet.id);}},
   png:{run:()=>$('#ex-png').click()},
   pdf:{run:()=>$('#ex-pdf').click()},
   print:{run:()=>$('#ex-print').click(),hide:()=>IN_VIEWER},
@@ -2752,7 +3092,7 @@ const ACT={
   settings:{run:()=>togglePanel('insp'),checked:()=>prefs.inspOpen!==false},
 };
 const MENUS=[
-  ['File',[['newSheet','New sheet'],['open','Open sheet…'],['save','Save sheet'],['rename','Rename sheet'],'-',['png','Download PNG of this diagram'],['pdf','Download PDF of the sheet'],['print','Print…']]],
+  ['File',[['newProject','New project'],['newSheet','New sheet'],['rename','Rename sheet'],'-',['open','Open sheet or project file…'],['save','Save sheet as file'],['saveProject','Save project as file'],'-',['png','Download PNG of this diagram'],['pdf','Download PDF of the sheet'],['print','Print…']]],
   ['Edit',[['undo','Undo',MOD+'Z'],['redo','Redo','⇧'+MOD+'Z'],'-',['cut','Cut',MOD+'X'],['copy','Copy',MOD+'C'],['paste','Paste',MOD+'V'],['selectAll','Select all',MOD+'A'],'-',['del','Delete','⌫']]],
   ['Diagram',[['newBoard','New fretboard'],['newBox','New chord box'],['dup','Duplicate'],'-',['up','Move up'],['down','Move down'],'-',['delDiagram','Delete diagram']]],
   ['View',[['collage','Collage'],['sheetList','Sheet list','['],['settings','Settings',']']]],
@@ -2819,10 +3159,21 @@ $('#inspector').addEventListener('click',()=>{if(prefs.inspOpen===false) toggleP
 /* tabs */
 function showTab(t){
   prefs.tab=t;savePrefs();
-  $$('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
+  $$('.tab').forEach(b=>{b.setAttribute('aria-selected',String(b.dataset.tab===t));b.tabIndex=b.dataset.tab===t?0:-1;});
   $$('.tabpanel').forEach(p=>{p.hidden=p.id!=='tab-'+t;});
 }
 $$('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+/* tabs: arrow keys move between them */
+$('.tabs').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+  const T=$$('.tab'),i=T.indexOf(document.activeElement);if(i<0) return;
+  e.preventDefault();const n=T[(i+(e.key==='ArrowRight'?1:T.length-1))%T.length];n.focus();showTab(n.dataset.tab);
+});
+/* settings groups fold open and closed, and stay that way */
+$$('details.group[data-g]').forEach(g=>{
+  if(prefs.folded.includes(g.dataset.g)) g.open=false;
+  g.addEventListener('toggle',()=>{const f=new Set(prefs.folded);if(g.open) f.delete(g.dataset.g);else f.add(g.dataset.g);prefs.folded=Array.from(f);savePrefs();});
+});
 $('#go-export').addEventListener('click',()=>{togglePanel('insp',true);showTab('export');$('#inspector').scrollIntoView({behavior:'smooth',block:'nearest'});});
 
 /* sheet list */
@@ -3215,9 +3566,17 @@ $('#fi-addarp').addEventListener('click',()=>{
   toast('Added 5 arpeggio positions to the end of the sheet.',{label:'Show',fn:()=>{sheet.active=first;afterChange();}});
 });
 $('#fi-play').addEventListener('click',playFinder);
-$('#d-play').addEventListener('click',playDiagram);
-function syncSound(){const b=$('#snd-toggle');b.textContent=prefs.sound?'Sound on':'Sound off';b.setAttribute('aria-pressed',String(!!prefs.sound));$('#d-play').disabled=$('#fi-play').disabled=!prefs.sound;}
-$('#snd-toggle').addEventListener('click',()=>{prefs.sound=!prefs.sound;savePrefs();if(!prefs.sound&&actx) stopSound();syncSound();});
+$('#pl-play').addEventListener('click',()=>player?(stopPlayer(),stopSound()):startPlayer());
+const setPlay=(k,v)=>{prefs.play[k]=v;savePrefs();if(player) startPlayer();else syncPlayer();};
+[['#pl-mode','mode'],['#pl-ring','ring'],['#pl-dir','dir'],['#pl-val','val']].forEach(([id,k])=>$(id).addEventListener('click',e=>{
+  const b=e.target.closest('button[data-value]');if(b) setPlay(k,k==='val'?+b.dataset.value:b.dataset.value);}));
+$('#pl-order').addEventListener('change',e=>setPlay('order',e.target.value));
+$('#pl-bpm').addEventListener('input',e=>{prefs.play.bpm=clamp(+e.target.value,40,240);$('#pl-bpm-v').textContent=`${prefs.play.bpm} BPM`;});
+$('#pl-bpm').addEventListener('change',()=>setPlay('bpm',prefs.play.bpm));
+$('#pl-loop').addEventListener('change',e=>setPlay('loop',e.target.checked));
+$('#pl-sel').addEventListener('change',e=>setPlay('onlySel',e.target.checked));
+function syncSound(){const b=$('#snd-toggle');b.textContent=prefs.sound?'Sound on':'Sound off';b.setAttribute('aria-pressed',String(!!prefs.sound));$('#fi-play').disabled=!prefs.sound;if(!prefs.sound) stopPlayer();}
+$('#snd-toggle').addEventListener('click',()=>{prefs.sound=!prefs.sound;savePrefs();if(!prefs.sound&&actx){stopPlayer();stopSound();}syncSound();});
 
 /* chord shapes */
 function shapeMsg(t,err){const m=$('#shape-msg');m.textContent=t;m.classList.toggle('err',!!err);}
@@ -3309,25 +3668,190 @@ $('#ex-print').addEventListener('click',()=>{
   $('#print-root').innerHTML=sheet.diagrams.map(d=>`<figure class="pfig ${d.orientation}">${sceneToSVG(buildScene(d,null),{bg:BGS[d.bg].c})}</figure>`).join('');
   window.print();
 });
-$('#file-save').addEventListener('click',()=>{
-  saveFile(slug(sheet.name)+'.json',new Blob([JSON.stringify(Object.assign({app:'fretmark',version:1},sheet),null,2)],{type:'application/json'}));
+/* ---------- projects and sheets ---------- */
+const findP=id=>library.projects.find(x=>x.id===id);
+function uniqueName(names,base){if(!names.includes(base)) return base;let k=2;while(names.includes(`${base} ${k}`)) k++;return `${base} ${k}`;}
+function blankSheet(name){return normalizeSheet({name,diagrams:[freshDiagram('board',active())],active:0});}
+function openSheet(pid,sid){
+  putSheet();
+  const P=findP(pid),S=P&&P.sheets.find(x=>x.id===sid);if(!S) return;
+  library.cur={p:pid,s:sid};P.open=true;
+  if(S!==sheet){sheet=S;undoStack.length=0;redoStack.length=0;lastKey=null;placing=false;setSel([]);lastActiveId=null;}
+  saveLibNow();renderAll();
+}
+function newSheet(pid){
+  putSheet();const P=findP(pid||library.cur.p);if(!P) return;
+  const S=blankSheet(uniqueName(P.sheets.map(x=>x.name),'Untitled sheet'));
+  P.sheets.push(S);openSheet(P.id,S.id);startRename('s',S.id);
+}
+function newProject(){
+  putSheet();
+  const S=blankSheet('Untitled sheet'),P={id:uid(),name:uniqueName(library.projects.map(x=>x.name),'Untitled project'),open:true,sheets:[S]};
+  library.projects.push(P);openSheet(P.id,S.id);startRename('p',P.id);
+}
+function dupSheet(pid,sid){
+  putSheet();const P=findP(pid),i=P?P.sheets.findIndex(x=>x.id===sid):-1;if(i<0) return;
+  const c=normalizeSheet(JSON.parse(JSON.stringify(P.sheets[i])));c.id=uid();c.name=uniqueName(P.sheets.map(x=>x.name),P.sheets[i].name+' copy');
+  P.sheets.splice(i+1,0,c);openSheet(P.id,c.id);
+  toast(`Made “${c.name}”.`);
+}
+function moveSheet(pid,sid,to){
+  putSheet();const P=findP(pid),T=findP(to),i=P?P.sheets.findIndex(x=>x.id===sid):-1;if(i<0||!T||P===T) return;
+  const [S]=P.sheets.splice(i,1);T.sheets.push(S);T.open=true;
+  if(library.cur.s===sid) library.cur.p=to;
+  saveLibNow();renderAll();toast(`Moved “${S.name}” to ${T.name}.`);
+}
+/* a snapshot of the whole library, so a deletion can be undone from its toast */
+function libSnapshot(){putSheet();return JSON.stringify(library);}
+function restoreLib(json){
+  const L=normalizeLibrary(JSON.parse(json));if(!L) return;
+  library=L;sheet=curProject().sheets.find(x=>x.id===library.cur.s);
+  undoStack.length=0;redoStack.length=0;lastActiveId=null;setSel([]);saveLibNow();renderAll();
+}
+/* after a deletion: stay in the same project if it has sheets, else go to any sheet, else start a blank one */
+function landSomewhere(prefP){
+  const P=findP(prefP)||library.projects[0];
+  let T=P&&P.sheets.length?P:library.projects.find(x=>x.sheets.length);
+  if(!T){T=P;T.sheets.push(blankSheet('Untitled sheet'));}
+  const S=T.sheets.find(x=>x.id===library.cur.s)||T.sheets[0];
+  library.cur={p:T.id,s:S.id};sheet=S;undoStack.length=0;redoStack.length=0;lastActiveId=null;setSel([]);
+}
+function deleteSheet(pid,sid){
+  const snap=libSnapshot(),P=findP(pid),i=P?P.sheets.findIndex(x=>x.id===sid):-1;if(i<0) return;
+  const [S]=P.sheets.splice(i,1);
+  if(library.cur.s===sid){const n=P.sheets[Math.min(i,P.sheets.length-1)];if(n) library.cur.s=n.id;landSomewhere(pid);}
+  saveLibNow();renderAll();
+  toast(`Deleted the sheet “${S.name}”.`,{label:'Undo',fn:()=>restoreLib(snap)});
+}
+function deleteProject(pid){
+  const snap=libSnapshot(),i=library.projects.findIndex(x=>x.id===pid);if(i<0) return;
+  const [P]=library.projects.splice(i,1);
+  if(!library.projects.length) library.projects.push({id:uid(),name:'My project',open:true,sheets:[]});
+  if(library.cur.p===pid) landSomewhere((library.projects[Math.min(i,library.projects.length-1)]||{}).id);
+  saveLibNow();renderAll();
+  toast(`Deleted the project “${P.name}” and its ${P.sheets.length} sheet${P.sheets.length===1?'':'s'}.`,{label:'Undo',fn:()=>restoreLib(snap)});
+}
+function renameItem(kind,id,name){
+  name=String(name||'').trim().slice(0,60);if(!name) return;
+  if(kind==='p'){const P=findP(id);if(P&&P.name!==name){P.name=name;saveLibNow();}}
+  else if(id===sheet.id){if(sheet.name!==name) commit(()=>{sheet.name=name;});}
+  else{for(const P of library.projects){const S=P.sheets.find(x=>x.id===id);if(S&&S.name!==name){S.name=name;saveLibNow();}}}
+  renderAll();
+}
+/* rename in place: the name turns into a text field */
+function startRename(kind,id){
+  const row=kind==='p'?$(`#lib [data-p="${CSS.escape(id)}"] > .lib-prow`):$(`#lib [data-s="${CSS.escape(id)}"]`);if(!row) return;
+  const btn=row.querySelector('.lib-name'),old=btn.querySelector('span').textContent;
+  const inp=document.createElement('input');inp.type='text';inp.className='lib-rename';inp.value=old;inp.maxLength=60;
+  inp.setAttribute('aria-label',kind==='p'?'Project name':'Sheet name');
+  btn.replaceWith(inp);inp.focus();inp.select();
+  let done=false;
+  const finish=ok=>{if(done) return;done=true;const v=inp.value;inp.remove();renderLib();if(ok) renameItem(kind,id,v);
+    const n=$(kind==='p'?`#lib [data-p="${CSS.escape(id)}"] > .lib-prow .lib-name`:`#lib [data-s="${CSS.escape(id)}"] .lib-name`);if(n) n.focus();};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();finish(true);}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish(false);}});
+  inp.addEventListener('blur',()=>finish(true));
+}
+function sheetFile(S){return new Blob([JSON.stringify(Object.assign({app:'fretmark',kind:'sheet',version:1},S),null,2)],{type:'application/json'});}
+function exportSheet(pid,sid){
+  putSheet();const P=findP(pid),S=P&&P.sheets.find(x=>x.id===sid);if(S) saveFile(slug(S.name)+'.json',sheetFile(S));
+}
+function exportProject(pid){
+  putSheet();const P=findP(pid);if(!P) return;
+  saveFile(slug(P.name)+'.fretmark-project.json',new Blob([JSON.stringify({app:'fretmark',kind:'project',version:1,name:P.name,sheets:P.sheets},null,2)],{type:'application/json'}));
+}
+/* the ⋯ menu of a project or a sheet */
+const libMenu=$('#lib-menu');let libMenuFor=null;
+function closeLibMenu(focus){
+  if(libMenu.hidden) return;libMenu.hidden=true;
+  if(libMenuFor){libMenuFor.btn.setAttribute('aria-expanded','false');if(focus) libMenuFor.btn.focus();}
+  libMenuFor=null;
+}
+function openLibMenu(btn,kind,pid,sid){
+  closeLibMenu();closeMb&&closeMb();
+  const others=library.projects.filter(x=>x.id!==pid);
+  const items=kind==='p'
+    ?[['newsheet','New sheet'],['rename','Rename'],['export','Save project as file'],'-',['delete','Delete project','danger']]
+    :[['open','Open'],['rename','Rename'],['dup','Duplicate'],['export','Save sheet as file']]
+      .concat(others.length?['-',{lab:'Move to'}].concat(others.map(o=>['move:'+o.id,o.name])):[])
+      .concat(['-',['delete','Delete sheet','danger']]);
+  libMenu.innerHTML=items.map(it=>it==='-'?'<hr>':it.lab?`<div class="mlab">${esc(it.lab)}</div>`:`<button role="menuitem" data-m="${esc(it[0])}"${it[2]?` class="${it[2]}"`:''}>${esc(it[1])}</button>`).join('');
+  libMenu.hidden=false;libMenuFor={btn,kind,pid,sid};btn.setAttribute('aria-expanded','true');
+  const r=btn.getBoundingClientRect(),mw=libMenu.offsetWidth,mh=libMenu.offsetHeight;
+  libMenu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.left))+'px';
+  libMenu.style.top=(r.bottom+4+mh>innerHeight-8?Math.max(8,r.top-mh-4):r.bottom+4)+'px';
+  const f=libMenu.querySelector('button');if(f) f.focus();
+}
+libMenu.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-m]');if(!b||!libMenuFor) return;
+  const {kind,pid,sid}=libMenuFor,m=b.dataset.m;closeLibMenu(false);
+  if(kind==='p'){
+    const P=findP(pid);if(!P) return;
+    if(m==='newsheet') newSheet(pid);
+    else if(m==='rename') startRename('p',pid);
+    else if(m==='export') exportProject(pid);
+    else if(m==='delete') deleteProject(pid);
+    return;
+  }
+  if(m==='open') openSheet(pid,sid);
+  else if(m==='rename') startRename('s',sid);
+  else if(m==='dup') dupSheet(pid,sid);
+  else if(m==='export') exportSheet(pid,sid);
+  else if(m==='delete') deleteSheet(pid,sid);
+  else if(m.startsWith('move:')) moveSheet(pid,sid,m.slice(5));
 });
+libMenu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeLibMenu(true);return;}
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp') return;
+  e.preventDefault();const B=$$('button',libMenu),i=B.indexOf(document.activeElement);
+  B[(i+(e.key==='ArrowDown'?1:B.length-1))%B.length].focus();
+});
+document.addEventListener('click',e=>{if(!libMenu.hidden&&!e.target.closest('#lib-menu')&&!e.target.closest('.lib-more')) closeLibMenu(false);});
+window.addEventListener('resize',()=>closeLibMenu(false));
+$('#lib').addEventListener('scroll',()=>closeLibMenu(false));
+$('#lib').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b) return;
+  const pid=b.closest('[data-p]')?.dataset.p,sid=b.closest('[data-s]')?.dataset.s,act=b.dataset.act;
+  if(act==='toggle'){const P=findP(pid);if(P){P.open=!P.open;saveLibNow();renderLib();}}
+  else if(act==='opens') openSheet(pid,sid);
+  else if(act==='newsheet') newSheet(pid);
+  else if(act==='menu'){if(libMenuFor&&libMenuFor.btn===b) closeLibMenu(false);else openLibMenu(b,b.dataset.kind,pid,sid);}
+});
+$('#lib').addEventListener('dblclick',e=>{
+  const b=e.target.closest('.lib-name');if(!b) return;
+  const sid=b.closest('[data-s]')?.dataset.s,pid=b.closest('[data-p]')?.dataset.p;
+  if(sid) startRename('s',sid);else if(pid) startRename('p',pid);
+});
+$('#lib').addEventListener('keydown',e=>{
+  const b=e.target.closest('.lib-name');if(!b||e.key!=='F2') return;
+  e.preventDefault();const sid=b.closest('[data-s]')?.dataset.s,pid=b.closest('[data-p]')?.dataset.p;
+  if(sid) startRename('s',sid);else if(pid) startRename('p',pid);
+});
+$('#pj-new').addEventListener('click',e=>{e.stopPropagation();newProject();});
+addEventListener('pagehide',saveLibNow);
+
+/* files: a sheet or a whole project, saved and opened as JSON */
+$('#file-save').addEventListener('click',()=>{putSheet();saveFile(slug(sheet.name)+'.json',sheetFile(sheet));});
 $('#file-open-btn').addEventListener('click',()=>$('#file-open').click());
 $('#file-open').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];if(!f) return;
   const rd=new FileReader();
   rd.onload=()=>{
-    let o=null;try{o=normalizeSheet(JSON.parse(String(rd.result)));}catch(err){o=null;}
-    if(!o){toast("That file isn't a Fretmark sheet.");return;}
-    commit(()=>{sheet=o;});lastActiveId=null;renderAll();
-    toast(`Opened “${o.name}”.`,{label:'Undo',fn:undo});
+    let o=null;try{o=JSON.parse(String(rd.result));}catch(err){o=null;}
+    if(o&&(o.kind==='project'||Array.isArray(o.sheets))){
+      const P=normalizeProject(o);
+      if(P&&P.sheets.length){
+        putSheet();P.id=uid();P.sheets.forEach(S=>{S.id=uid();});P.name=uniqueName(library.projects.map(x=>x.name),P.name);
+        library.projects.push(P);openSheet(P.id,P.sheets[0].id);toast(`Opened the project “${P.name}” with ${P.sheets.length} sheet${P.sheets.length===1?'':'s'}.`);return;
+      }
+    }
+    const S=o&&normalizeSheet(o);
+    if(!S){toast("That file isn't a Fretmark sheet or project.");return;}
+    putSheet();const P=curProject();S.id=uid();S.name=uniqueName(P.sheets.map(x=>x.name),S.name);
+    P.sheets.push(S);openSheet(P.id,S.id);toast(`Opened “${S.name}” in ${P.name}.`);
   };
   rd.readAsText(f);e.target.value='';
 });
-$('#file-new').addEventListener('click',()=>{
-  commit(()=>{sheet=normalizeSheet({name:'Untitled sheet',diagrams:[freshDiagram('board',active())],active:0});});
-  toast('Started a new sheet.',{label:'Undo',fn:undo});
-});
+$('#file-new').addEventListener('click',()=>newSheet());
 
 /* keyboard */
 document.addEventListener('keydown',e=>{
@@ -3348,6 +3872,7 @@ document.addEventListener('keydown',e=>{
   if(typing||mod||e.altKey) return;
   if(e.key==='['){e.preventDefault();togglePanel('sheet');return;}
   if(e.key===']'){e.preventDefault();togglePanel('insp');return;}
+  if(k==='p'&&!e.shiftKey&&!prefs.collage){e.preventDefault();$('#pl-play').click();return;}
   const tools={v:'select',n:'note',e:'erase',b:'barre',a:'arrow',x:'mute'};
   if(tools[k]&&!e.shiftKey){e.preventDefault();setTool(tools[k]);return;}
   if(e.key==='Escape'&&placing){stopPlacing();return;}
